@@ -1,4 +1,3 @@
-import { getPoomsaeGuide } from '../data/poomsae-guide';
 import type { PoomsaeStudy, StudyLink } from '../data/poomsae-study-model';
 import { getLibraryItem, libraryItemHref } from './library';
 import { parsePoomsaeDossier } from './poomsae-dossier';
@@ -33,12 +32,7 @@ function techniqueLink(techniqueId: string): StudyLink | undefined {
 }
 
 export function parseLocalPoomsaeStudy(input: unknown): PoomsaeStudy<string> {
-  const study = parsePoomsaeDossier(input, { term: libraryItemHref, technique: techniqueLink });
-  const guide = getPoomsaeGuide(study.slug);
-  if (!guide || guide.kind !== (study.family === 'Dan' ? 'dan' : 'taegeuk')) {
-    throw new Error('Identidade incompatível com o índice de Poomsae.');
-  }
-  return study;
+  return parsePoomsaeDossier(input, { term: libraryItemHref, technique: techniqueLink });
 }
 
 export async function loadPoomsaePreviews(): Promise<readonly PoomsaeStudy<string>[]> {

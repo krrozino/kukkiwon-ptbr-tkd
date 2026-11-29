@@ -1,5 +1,6 @@
 import { z } from 'astro/zod';
 import type { PoomsaeStudy, StudyCourse, StudyLink, StudyReference } from '../data/poomsae-study-model';
+import { getPoomsaeGuide } from '../data/poomsae-guide.ts';
 import { studyDirections } from '../data/poomsae-study.ts';
 import { safeReferenceUrl } from './published-knowledge.ts';
 
@@ -84,6 +85,10 @@ export function parsePoomsaeDossier(
   const modern = dossier.schemaVersion === 2 ? dossier : undefined;
   const course: StudyCourse = modern?.course ?? { kind: 'taegeuk' };
   const family = modern?.family ?? 'Taegeuk';
+  const guide = getPoomsaeGuide(dossier.slug);
+  if (guide?.kind !== (family === 'Dan' ? 'dan' : 'taegeuk')) {
+    throw new Error('Identidade incompatível com o índice de Poomsae.');
+  }
   if (family === 'Dan' && course.kind === 'taegeuk') throw new Error('Este percurso é exclusivo da família Taegeuk.');
   const directions = course.kind === 'taegeuk' ? studyDirections : course.directions;
   const boundaries = [dossier.start, dossier.finish, ...(modern?.closure ? [modern.closure] : [])];
@@ -98,7 +103,9 @@ export function parsePoomsaeDossier(
 
   const sources = new Map(dossier.sources.map((entry) => [entry.id, entry]));
   const primary = sources.get(dossier.source.id);
-  if (!primary || primary.url !== dossier.source.url || sources.size !== dossier.sources.length) {
+  if (!primary || primary.url !== dossier.source.url || primary.edition !== dossier.source.edition ||
+      primary.title !== dossier.source.title || primary.institution !== dossier.source.institution ||
+      primary.sourceCheckedAt !== dossier.source.sourceCheckedAt || sources.size !== dossier.sources.length) {
     throw new Error('Registro de fontes incompleto ou inconsistente.');
   }
 
@@ -179,7 +186,9 @@ export function parsePoomsaeDossier(
           const expected = actions.length === 1 ? String(number) : `${number}-${frameIndex + 1}`;
           if (!modern && action.frame !== expected) throw new Error('O rótulo do quadro não corresponde à etapa.');
           const references = action.evidence.map(reference);
-          const photo = references.find((entry) => entry.url === primary.url && (modern || entry.page !== undefined));
+          const primaryIndex = action.evidence.findIndex((entry) =>
+            entry.sourceId === primary.id && (modern || entry.page !== undefined));
+          const photo = references[primaryIndex];
           if (!photo) throw new Error('Quadro sem localizador da fonte principal.');
           return {
             id: action.frame, label: action.label, hangul: action.hangul, romanization: action.romanizationSource,

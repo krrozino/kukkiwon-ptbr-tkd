@@ -34,8 +34,8 @@ function renderStudy(study, title) {
     lines.push(`- ${label} · ${point.base.label} · ${describeStudyDirection(study.course, point.direction).label} · ${reference}`);
   }
   for (const movement of study.movements) {
-    lines.push('', `### ${movement.number}. ${movement.title}`, '');
-    lines.push(`- Direção no percurso · ${describeStudyDirection(study.course, movement.direction).label}`);
+    lines.push('', `### ${movement.number}. ${movement.title}`, '',
+      `- Direção no percurso · ${describeStudyDirection(study.course, movement.direction).label}`);
     if (movement.base) lines.push(`- Base final · ${movement.base.label}`);
     if (movement.baseSide) lines.push(`- Lado da base · ${movement.baseSide}`);
     if (movement.leadFoot) lines.push(`- Pé da frente · ${movement.leadFoot}`);
@@ -75,7 +75,7 @@ const sections = [
   '# Ficha de revisão docente — Taekwondo para Todos',
   'Material de consulta interna. Revisão técnica e linguística pendentes.',
   renderStudy(taegeukOneStudy, 'Taegeuk 1 Jang'),
-  ...local.map((study) => renderStudy(study, study.source.title)),
+  ...local.map((study) => renderStudy(study, study.slug)),
 ];
 
 mkdirSync(dirname(outputPath), { recursive: true });

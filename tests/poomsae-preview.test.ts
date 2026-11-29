@@ -132,6 +132,15 @@ describe('dossiês locais com referenciais distintos', () => {
     expect(study.movements[1].transitions?.[0].reference.page).toBe(4);
   });
 
+  it('distingue edições no mesmo endereço ao conferir a fonte primária do quadro', () => {
+    const input = structuredClone(danFixture);
+    input.sources.push({ ...input.source, id: 'outra', edition: 'Outra edição' });
+    input.movements[0].actions[0].evidence[0].sourceId = 'outra';
+    expect(() => parseLocalPoomsaeStudy(input)).toThrow(/fonte principal/);
+    input.source.edition = 'Edição divergente';
+    expect(() => parseLocalPoomsaeStudy(input)).toThrow(/Registro de fontes/);
+  });
+
   it('rejeita forma incompatível, curso incorreto e dados incompletos', () => {
     expect(() => parseLocalPoomsaeStudy({ ...taegeukFixture, slug: 'koryo' })).toThrow(/Identidade/);
     expect(() => parseLocalPoomsaeStudy({ ...danFixture, course: { kind: 'taegeuk' } })).toThrow(/exclusivo/);
