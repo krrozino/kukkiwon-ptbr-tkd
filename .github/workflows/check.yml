@@ -22,7 +22,15 @@ jobs:
       - run: npm run research:audit
       - run: npm run atlas:hand:check
       - run: npm run check
-      - run: npm test
+      - run: npm run test:coverage
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cobertura-unitaria
+          path: |
+            coverage/lcov.info
+            coverage/coverage-summary.json
+          if-no-files-found: error
+          retention-days: 14
       - run: npm run build
       - run: npm run preview:prepare
       - run: npx playwright install --with-deps chromium
