@@ -10,6 +10,15 @@ import MediaPlayer, { type SchoolMedia } from "./MediaPlayer";
 import type { SchoolTerm } from "../lib/school-api";
 import { getLibraryItem, libraryItemHref } from '../lib/library';
 import { matchuoEntries } from '../data/matchuo-kyorugi-guide';
+function schoolSteps(outline = "") {
+  const occurrences = new Map<string, number>();
+  return outline.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(text => {
+    const occurrence = (occurrences.get(text) ?? 0) + 1;
+    occurrences.set(text, occurrence);
+    return { text, id: JSON.stringify([text, occurrence]) };
+  });
+}
+
 export default function CurriculumView({
   value,
   school = "Currículo pessoal",
@@ -81,7 +90,7 @@ export default function CurriculumView({
           {g.requirements.length === 0 && <p className="fine-print">Esta graduação ainda não possui conteúdos definidos pelo professor.</p>}
           <ul className="requirements">
             {g.requirements.map((r) => {
-              const steps = (r.sequenceOutline ?? "").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+              const steps = schoolSteps(r.sequenceOutline);
               const reference = r.referenceUrl && safeMediaUrl(r.referenceUrl);
               const sequenceLabel = formatRequirementSequence(r);
               const modality = r.kind === "matchuo-kyorugi" && r.sequenceType && !r.termSlug && !r.schoolTermId
@@ -129,7 +138,7 @@ export default function CurriculumView({
                     ))}
                   {steps.length > 0 && <div>
                     <strong>Etapas da escola · {steps.length}</strong>
-                    <ol>{steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
+                    <ol>{steps.map(step => <li key={step.id}>{step.text}</li>)}</ol>
                   </div>}
                   <p>{r.notes}</p>
                   {reference && <a className="inline-link" href={reference} target="_blank" rel="noopener noreferrer">

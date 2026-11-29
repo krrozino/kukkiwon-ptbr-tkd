@@ -144,7 +144,9 @@ export function loadExistingInventory(root = ROOT) {
   for (const [categoryId, relPath] of guideFiles) {
     const src = readFileSync(join(root, relPath), 'utf8');
     const seen = new Set();
-    for (const match of src.matchAll(/^\s*slug:\s*(["'])([a-z0-9-]+)\1/gm)) {
+    for (const line of src.split('\n')) {
+      const match = /^slug:[ 	]*(["'])([a-z0-9-]+)\1/.exec(line.trimStart());
+      if (!match) continue;
       const slug = match[2];
       if (!seen.has(slug)) {
         seen.add(slug);
@@ -152,6 +154,8 @@ export function loadExistingInventory(root = ROOT) {
       }
     }
   }
+  const sportCards = JSON.parse(readFileSync(join(root, 'src/data/iron-sport-cards.json'), 'utf8'));
+  for (const { slug } of sportCards) output.push({ slug, origin: 'library:iron', state: 'published_library_guide' });
   const movementCatalogs = {
     'kibon-dongjak': 'src/data/kibon-cards.json',
     balkisul: 'src/data/balkisul-cards.json',

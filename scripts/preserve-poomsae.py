@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import zipfile
 
+MANIFEST = 'manifest.json'
 ROOT = Path(__file__).resolve().parents[1]
 VALIDATE = """
 import { parsePoomsaeDossier } from './src/lib/poomsae-dossier.ts';
@@ -34,8 +35,8 @@ def inspect(data):
 
 def verify(path):
     with zipfile.ZipFile(path) as archive:
-        entries = json.loads(archive.read('manifest.json'))['files']
-        expected = [entry['path'] for entry in entries] + ['manifest.json']
+        entries = json.loads(archive.read(MANIFEST))['files']
+        expected = [entry['path'] for entry in entries] + [MANIFEST]
         if len(expected) != len(set(expected)) or sorted(archive.namelist()) != sorted(expected):
             raise ValueError('Manifesto e lista de arquivos divergem.')
         for entry in entries:
@@ -47,28 +48,44 @@ def verify(path):
         return entries
 
 
-def collect(dossiers, evidence):
-    inputs = []
-    for path in dossiers:
-        if path.is_symlink():
-            raise ValueError('Indique diretamente o arquivo ou diretório de origem.')
-        if path.is_dir():
-            paths = sorted(path.glob('*.json'))
-            if not paths:
-                raise ValueError('Diretório de dossiês sem arquivos JSON.')
-        else:
-            paths = [path]
-        inputs.extend(('dossier', item) for item in paths)
-    inputs.extend(('evidence', item) for item in evidence)
+def local_source(path, source_root):
+    if path.is_absolute() or '..' in path.parts or any(part.startswith('.') for part in path.parts):
+        raise ValueError('Use nomes relativos à pasta de origem, sem componentes ocultos.')
+    candidate = source_root / path
+    resolved = candidate.resolve(strict=True)
+    if resolved != candidate or not resolved.is_relative_to(source_root):
+        raise ValueError('A origem deve estar dentro da pasta indicada e sem links simbólicos.')
+    return resolved
+
+
+def dossier_files(path):
+    if not path.is_dir():
+        return [path]
+    files = sorted(path.glob('*.json'))
+    if not files:
+        raise ValueError('Diretório de dossiês sem arquivos JSON.')
+    return files
+
+
+def read_source(path, kind, source_root):
+    allowed = {'.json'} if kind == 'dossier' else {'.md', '.csv', '.json', '.txt'}
+    path = local_source(path.relative_to(source_root), source_root)
+    if path.suffix.lower() not in allowed or not path.is_file():
+        raise ValueError('Origem ou extensão incompatível: ' + path.name)
+    return path.read_bytes()
+
+
+def collect(dossiers, evidence, source_root):
+    inputs = [('dossier', file) for name in dossiers
+              for file in dossier_files(local_source(name, source_root))]
+    inputs.extend(('evidence', local_source(name, source_root)) for name in evidence)
     entries, files = [], {}
     for kind, path in inputs:
-        if not path.is_file() or path.is_symlink():
-            raise ValueError('Origem ausente ou não regular: ' + str(path))
-        name = kind + '/' + path.name
+        name = kind + '/' + path.relative_to(source_root).as_posix()
         if name in files:
-            raise ValueError('Nomes coincidentes: preserve as origens em pacotes separados.')
-        data = path.read_bytes()
-        entry = dict(kind=kind, path=name, bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+            raise ValueError('Arquivo de origem repetido: ' + name)
+        data = read_source(path, kind, source_root)
+        entry = {'kind': kind, 'path': name, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
         if kind == 'dossier':
             entry['study'] = inspect(data)
             entry['schema_status'] = 'PASS' if entry['study'] else 'FAIL'
@@ -80,6 +97,8 @@ def collect(dossiers, evidence):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dossier', type=Path, action='append', default=[])
+    parser.add_argument('--source-root', type=Path, default=ROOT / 'review-output',
+                        help='Pasta privada que contém as entradas relativas (padrão: review-output).')
     parser.add_argument('--evidence', type=Path, action='append', default=[])
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument('--output', type=Path)
@@ -95,14 +114,14 @@ def main():
         dest = args.output.resolve()
         if dest.is_relative_to(ROOT) and not dest.is_relative_to(ROOT / 'review-output'):
             parser.error('Use um destino privado fora do checkout ou em review-output.')
-        entries, files = collect(args.dossier, args.evidence)
+        entries, files = collect(args.dossier, args.evidence, args.source_root.resolve(strict=True))
         manifest = json.dumps({'version': 1, 'files': entries}, indent=2, ensure_ascii=False)
         # O_EXCL também preserva um arquivo criado por outro processo durante a coleta.
         fd = os.open(dest, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
         with os.fdopen(fd, 'wb') as stream, zipfile.ZipFile(stream, 'w', zipfile.ZIP_DEFLATED) as archive:
             for name, data in files.items():
                 archive.writestr(name, data)
-            archive.writestr('manifest.json', manifest.encode('utf-8'))
+            archive.writestr(MANIFEST, manifest.encode('utf-8'))
         verify(dest)
     failures = sum(entry.get('schema_status') == 'FAIL' for entry in entries)
     print(f'Leitura e SHA-256 conferidos em {len(entries)} arquivo(s). Dossiês inválidos: {failures}.')

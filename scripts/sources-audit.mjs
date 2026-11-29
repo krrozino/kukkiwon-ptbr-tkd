@@ -66,6 +66,7 @@ export function compareSourceInventories(before, after) {
   const previous = new Map(before.sources.map(source => [source.id, source]));
   const current = new Map(after.sources.map(source => [source.id, source]));
   const changed = [];
+  const byName = (left, right) => left.localeCompare(right);
   for (const [id, source] of current) {
     const old = previous.get(id);
     if (!old) continue;
@@ -74,12 +75,12 @@ export function compareSourceInventories(before, after) {
       return typeof a === "string" && typeof b === "string" ? a.normalize("NFC") !== b.normalize("NFC") : a !== b;
     });
     for (const field of Object.keys(old)) if (!Object.hasOwn(source, field)) fields.push(field);
-    if (fields.length) changed.push({ id, fields: fields.sort() });
+    if (fields.length) changed.push({ id, fields: fields.toSorted(byName) });
   }
   return {
-    added: [...current.keys()].filter(id => !previous.has(id)).sort(),
-    removed: [...previous.keys()].filter(id => !current.has(id)).sort(),
-    changed: changed.sort((a, b) => a.id.localeCompare(b.id)),
+    added: [...current.keys()].filter(id => !previous.has(id)).toSorted(byName),
+    removed: [...previous.keys()].filter(id => !current.has(id)).toSorted(byName),
+    changed: changed.toSorted((a, b) => a.id.localeCompare(b.id)),
   };
 }
 

@@ -233,7 +233,7 @@ export default function CurriculumEditor({
                     </>
                   )}
                   <label className="field">
-                    Etapas da escola (uma por linha)
+                    <span>Etapas da escola (uma por linha)</span>
                     <textarea value={r.sequenceOutline ?? ""} maxLength={3000}
                       onChange={event => req(g.id, r.id, { sequenceOutline: event.target.value })} />
                   </label>
@@ -248,7 +248,7 @@ export default function CurriculumEditor({
                 />
               </label>
               <label className="field">
-                Referência do requisito (link HTTPS opcional)
+                <span>Referência do requisito (link HTTPS opcional)</span>
                 <input type="url" value={r.referenceUrl ?? ""} maxLength={2000}
                   onChange={event => req(g.id, r.id, { referenceUrl: event.target.value })} />
               </label>

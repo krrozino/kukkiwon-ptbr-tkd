@@ -266,9 +266,9 @@ export const matchuoEntries: readonly MatchuoEntry[] = [
     atlasLabel: 'Coordenação de braços e antebraços',
     summary: 'O regulamento histórico da CBTKD cita Matcho Kyorugui como item prático. O currículo da escola é a referência para o nome local, os números e os requisitos de uma turma.',
     pedagogicalFocus: [
-      'Registre escola, graduação, número de etapas e objetivo pedagógico na ficha de currículo.',
-      'Use as observações do professor para guardar adaptações e critérios de acompanhamento.',
-      'Identifique a data e o localizador de cada exemplo usado na aula.',
+      'No currículo, escolha a graduação e a modalidade. O intervalo indica quais números daquela escola a turma vai revisar.',
+      'Numere as etapas na ordem usada pelo professor. Registre as adaptações e os critérios de acompanhamento nas observações.',
+      'Acrescente o link de referência da escola e identifique a data ou a seção nas observações. Uma turma que amplia o intervalo pode manter os números já estudados.',
     ],
     variants: ['Combate combinado por escola', 'Registro de sequência', 'Currículo Matchuo'],
     references: [

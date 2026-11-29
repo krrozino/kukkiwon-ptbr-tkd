@@ -279,6 +279,17 @@ function renderBodyRegionInspector(area: Area, region: BodyRegion, view: View): 
   return null;
 }
 
+function detailInspector(curatedFoot: boolean, curatedHand: boolean, view: View): ((region: BodyRegion) => ReactNode) | undefined {
+  if (curatedFoot) return (region) => (
+    <>
+      <PublicFootRegionInspector region={region} view={view} />
+      <AnatomicalConnections slug={region.slug} />
+    </>
+  );
+  if (curatedHand) return (region) => <PublicHandRegionInspector regionSlug={region.slug} />;
+  return undefined;
+}
+
 export default function Atlas() {
   const [location, setLocation] = useState<Location>(initial),
     [ready, setReady] = useState(false);
@@ -497,14 +508,7 @@ export default function Atlas() {
         </>
       )
     : undefined;
-  let renderDetailInspection: ((region: BodyRegion) => ReactNode) | undefined;
-  if (curatedFoot) renderDetailInspection = (region) => (
-    <>
-      <PublicFootRegionInspector region={region} view={location.detailView} />
-      <AnatomicalConnections slug={region.slug} />
-    </>
-  );
-  else if (curatedHand) renderDetailInspection = (region) => <PublicHandRegionInspector regionSlug={region.slug} />;
+  const renderDetailInspection = detailInspector(curatedFoot, curatedHand, location.detailView);
   return (
     <div
       className="atlas-layout"

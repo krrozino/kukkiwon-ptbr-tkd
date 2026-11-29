@@ -318,6 +318,8 @@ try {
       "select id from school_media where title='Demonstração QA autorizada'",
     )
   ).rows[0];
+  await page.getByRole("button", { name: "Adicionar conteúdo", exact: true }).first().click();
+  await page.getByLabel("Conteúdo", { exact: true }).first().fill("Estudo demonstrado pela escola");
   await page
     .getByLabel("Demonstração da escola", { exact: true })
     .first()

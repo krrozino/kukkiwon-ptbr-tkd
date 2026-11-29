@@ -25,7 +25,7 @@ for (const [kind, items] of [['palavra', data.words], ['expressão', data.expres
     }
   }
 }
-const csv = '\ufeff' + rows.map(row => row.map(escapeSpreadsheetCell).join(';')).join('\r\n') + '\r\n';
+const csv = '\ufeff' + rows.map(row => row.map(cell => escapeSpreadsheetCell(cell)).join(';')).join('\r\n') + '\r\n';
 const [filename, ...extra] = process.argv.slice(2);
 if (extra.length || (filename !== undefined && !/^[a-zA-Z0-9][a-zA-Z0-9._-]*\.csv$/.test(filename))) {
   throw new Error('Use um nome de arquivo .csv simples dentro de review-output.');
