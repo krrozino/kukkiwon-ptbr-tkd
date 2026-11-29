@@ -1,3 +1,4 @@
+import { palgwaeHistoryReference } from './palgwae-guide';
 import type { LibraryReference } from '../lib/library';
 import type { IronEntry, IronLevel } from './iron-guide';
 import { wtCompetitionRulesUrl } from './kyorugi-guide';
@@ -24,8 +25,27 @@ const spirit = kukkiwonPortal('Spirit of Taekwondo', 94, 95, 'Geukgi, Hongik e v
 
 const olympic = source('Comitê Olímpico Internacional', 'History of Taekwondo at the Olympic Games', 'Ficha histórica, 2017',
   'https://stillmed.olympics.com/media/Document%20Library/OlympicOrg/Factsheets-Reference-Documents/Games/OG/History-of-sports/Reference-document-Taekwondo-History-at-the-OG.pdf',
-  'p. 1 · Introdução e marcos olímpicos');
-const olympicProgram = { ...olympic, locator: 'Quadro de provas do programa olímpico' };
+  'p. 2 · Introduction e Key stages');
+const ipcParis = {
+  institution: 'Comitê Paralímpico Internacional', title: 'Paris 2024: Introduction to Para taekwondo',
+  edition: '17/06/2024', url: 'https://www.paralympic.org/feature/paris-2024-introduction-para-taekwondo',
+  locator: 'Memorable Paralympic moments', checkedOn: '2026-11-29',
+};
+const ipcResults = {
+  institution: 'Comitê Paralímpico Internacional', title: 'Results Archive — Paris 2024: Taekwondo',
+  edition: 'Paris 2024', url: 'https://www.paralympic.org/paris-2024-paralympic-games/results/taekwondo',
+  locator: 'Taekwondo · Participants e Events and Medallists', checkedOn: '2026-11-29',
+};
+const abcd = (title: string, path: string, locator: string): LibraryReference => ({
+  institution: 'Autoridade Brasileira de Controle de Dopagem', title,
+  edition: 'Portal do Governo Federal', url: 'https://www.gov.br/abcd/pt-br/' + path,
+  locator, checkedOn: '2026-11-29',
+});
+const rights = abcd('Direitos e Deveres do Atleta', 'centrais-de-conteudo/atletas/direitos-e-deveres-do-atleta/direitos-e-deveres-do-atleta', 'Quadro de direitos e deveres durante o procedimento');
+const liability = abcd('Responsabilidade Estrita', 'centrais-de-conteudo/atletas/responsabilidade-estrita/responsabilidade-estrita', 'Strict Liability · presença de substância na amostra');
+const therapeutic = abcd('Autorização de Uso Terapêutico', 'centrais-de-conteudo/atletas/aut-1', 'Definição de AUT e condições da autorização');
+const code = abcd('Código Mundial Antidopagem', 'acesso-a-informacao/institucional/coordenacoes/gestao-de-resultados/regras-antidopagem-legislacao-1/codigos/codigo/', 'Finalidade, padrões internacionais e aplicação no Brasil');
+const olympicProgram = { ...olympic, locator: 'p. 3 · Events per Games edition' };
 const statutes = source('World Taekwondo', 'World Taekwondo Statutes', 'Em vigor a partir de 27/01/2023',
   'https://www.worldtaekwondo.org/att_file/documents/World%20Taekwondo%20Statutes%20%28as%20of%20January%2027%2C%202023%29.pdf',
   'Preâmbulo · fundação e reconhecimento institucional');
@@ -675,5 +695,172 @@ export const ironContextEntries = [
     keyTakeaways: ['Declare a unidade de cada contagem.', 'Localize o quadro e a etapa quando houver diferença.'],
     variants: ['Quadro repetido', 'Contagem e numeração', 'Divergência documental'],
     relatedLibrarySlugs: ['iron-convencoes-de-contagem', 'iron-registro-de-revisao', 'taegeuk-7-jang', 'taegeuk-8-jang'],
+  }),
+  entry({
+    slug: "iron-decisoes-programa-olimpico",
+    title: "Como o Taekwondo entrou no programa olímpico",
+    subtitle: "Da decisão provisória à confirmação",
+    level: "intermediario", topic: "História e instituições",
+    summary: "O ano da decisão do COI e o ano da primeira disputa valendo medalhas respondem a perguntas diferentes.",
+    sections: [
+      { title: "Paris decidiu sobre Sydney", text: "Em setembro de 1994, a 103ª sessão do COI, em Paris, incluiu provisoriamente o Taekwondo no programa de Sydney 2000. Paris identifica o local da reunião. A cidade dos Jogos era Sydney.", reference: olympic },
+      { title: "A confirmação posterior", text: "Em dezembro de 2000, em Lausanne, a comissão executiva decidiu pela inclusão dos esportes provisórios citados na ficha, entre eles o Taekwondo. Em uma linha do tempo, registre órgão, local e efeito de cada decisão.", reference: olympic },
+    ],
+    keyTakeaways: ["Em qual cidade ocorreu a reunião de 1994?", "Qual decisão veio depois da estreia em Sydney?"],
+    variants: ["COI", "Sessão de Paris", "Lausanne"],
+    relatedLibrarySlugs: ["iron-taekwondo-olimpico", "iron-provas-olimpicas"],
+  }),
+  entry({
+    slug: "iron-provas-olimpicas",
+    title: "Como ler a tabela de provas olímpicas",
+    subtitle: "Categorias, linhas e colunas no quadro histórico do COI",
+    level: "intermediario", topic: "História e instituições",
+    summary: "Uma prova olímpica reúne competidores de uma categoria. A tabela histórica permite contar provas em uma edição ou acompanhar uma categoria ao longo dos Jogos.",
+    sections: [
+      { title: "Leitura por edição", text: "Na coluna de Sydney 2000, a tabela registra quatro provas masculinas e quatro femininas. Para obter o total daquela edição, some os blocos da mesma coluna.", reference: olympicProgram },
+      { title: "Leitura por categoria", text: "Os sinais de menos e mais acompanham o limite de peso no nome da prova. A coluna Total indica quantas vezes a prova figura no programa. A ficha, publicada em 2017, inclui o programa previsto para 2020 e não informa os vencedores.", reference: olympicProgram },
+    ],
+    keyTakeaways: ["Localize a edição no cabeçalho antes de somar.", "Diferencie número de provas e número de atletas."],
+    variants: ["Programa olímpico", "Categorias de peso"],
+    relatedLibrarySlugs: ["iron-decisoes-programa-olimpico", "iron-taekwondo-olimpico"],
+  }),
+  entry({
+    slug: "iron-estreia-paralimpica",
+    title: "A estreia do parataekwondo nos Jogos",
+    subtitle: "Tóquio 2020 como marco paralímpico",
+    level: "basico", topic: "História e instituições",
+    summary: "O parataekwondo entrou no programa paralímpico em Tóquio 2020. Essa estreia tem cronologia própria em relação aos Jogos Olímpicos.",
+    sections: [
+      { title: "Duas cronologias", text: "Ao estudar a modalidade, reserve uma linha para a estreia olímpica em Sydney 2000 e outra para a paralímpica em Tóquio 2020. O COI documenta a primeira no histórico do programa olímpico.", reference: olympic },
+      { title: "A memória da primeira edição", text: "O Comitê Paralímpico Internacional reconstitui a estreia em Tóquio por meio das trajetórias dos participantes. Entre os exemplos está a dinamarquesa Lisa Gjessing, campeã na prova feminina até 58 kg K44.", reference: ipcParis },
+    ],
+    keyTakeaways: ["Associe cada edição ao respectivo programa.", "Procure a categoria junto do resultado individual."],
+    variants: ["Para taekwondo", "Paralimpíadas", "Tóquio"],
+    relatedLibrarySlugs: ["iron-taekwondo-olimpico", "iron-classe-k44"],
+  }),
+  entry({
+    slug: "iron-classe-k44",
+    title: "O que significa K44 no programa de Paris",
+    subtitle: "Classe esportiva e categoria de peso",
+    level: "intermediario", topic: "Modalidades e regulamentos",
+    summary: "O programa do parataekwondo em Paris 2024 identificava cada prova pela classe esportiva, pela divisão e pela categoria de peso.",
+    sections: [
+      { title: "Uma classe, várias provas", text: "O guia do IPC apresenta K44 como a classe disputada naquela edição para atletas com comprometimento de um ou dos dois membros superiores. A classificação individual depende do processo esportivo próprio.", reference: { ...ipcParis, locator: 'Guide to Para taekwondo · K44 e categorias de peso' } },
+      { title: "Como localizar a chave certa", text: "O arquivo de resultados separa, por exemplo, as provas femininas K44 até 57 kg e até 65 kg. Pesquisar apenas por K44 leva a várias chaves. Inclua edição, divisão e categoria ao citar uma prova.", reference: ipcResults },
+    ],
+    keyTakeaways: ["Registre a classe e o peso em campos separados.", "Use o programa da edição ao comparar categorias."],
+    variants: ["K44", "Classe esportiva", "Categoria"],
+    relatedLibrarySlugs: ["iron-resultados-paris-2024", "iron-estreia-paralimpica"],
+  }),
+  entry({
+    slug: "iron-resultados-paris-2024",
+    title: "Como conferir os resultados de Paris 2024",
+    subtitle: "Programa previsto e participação registrada",
+    level: "basico", topic: "História e instituições",
+    summary: "O arquivo paralímpico registra o que aconteceu no torneio e permite passar do resumo da modalidade ao resultado de cada prova.",
+    sections: [
+      { title: "O que foi realizado", text: "O IPC registra dez provas de parataekwondo entre 29 e 31 de agosto de 2024. A ficha final informa 121 participantes de 54 países, com 61 homens e 60 mulheres.", reference: ipcResults },
+      { title: "Qual documento usar", text: "O guia de junho descreve o programa antes dos Jogos. Para uma contagem retrospectiva, use o arquivo final e indique se o número se refere a participantes, países ou provas.", reference: { ...ipcParis, locator: 'Abertura e Paris 2024 programme · previsão de junho' } },
+    ],
+    keyTakeaways: ["Identifique a data de uma previsão.", "Use o arquivo de resultados para citar participação efetiva."],
+    variants: ["Arquivo de resultados", "Paris 2024"],
+    relatedLibrarySlugs: ["iron-classe-k44", "iron-quadro-de-medalhas"],
+  }),
+  entry({
+    slug: "iron-quadro-de-medalhas",
+    title: "Como ler um quadro de medalhas",
+    subtitle: "Delegação, atleta e prova",
+    level: "intermediario", topic: "História e instituições",
+    summary: "O quadro por delegação e a lista de medalhistas da mesma página respondem a perguntas diferentes.",
+    sections: [
+      { title: "A linha da delegação", text: "No resumo do parataekwondo de Paris, o Brasil aparece com um ouro, nenhuma prata e um bronze. A linha da delegação agrega resultados de diferentes provas.", reference: { ...ipcResults, locator: 'Medal Standings · linha BRA' } },
+      { title: "A linha da prova", text: "Para descobrir quem subiu ao pódio, procure a categoria em Events and Medallists. O quadro agregado permite comparar delegações, mas não identifica sozinho a atleta que ganhou cada medalha.", reference: { ...ipcResults, locator: 'Events and Medallists · provas femininas K44' } },
+    ],
+    keyTakeaways: ["Use a sigla da delegação para o total.", "Procure a prova para identificar a medalhista."],
+    variants: ["Quadro de medalhas", "Delegações"],
+    relatedLibrarySlugs: ["iron-resultados-paris-2024", "iron-brasil-paris-2024"],
+  }),
+  entry({
+    slug: "iron-brasil-paris-2024",
+    title: "Brasil no parataekwondo de Paris",
+    subtitle: "Dois resultados brasileiros no arquivo do IPC",
+    level: "basico", topic: "História e instituições",
+    summary: "Em Paris 2024, o Brasil subiu ao pódio em duas categorias femininas do parataekwondo.",
+    sections: [
+      { title: "Ouro até 65 kg", text: "Ana Carolina Silva de Moura aparece em primeiro lugar na prova feminina K44 até 65 kg. O nome da atleta e a identificação completa da prova permitem conferir o resultado na tabela.", reference: { ...ipcResults, locator: 'Events and Medallists · Women’s -65kg K44' } },
+      { title: "Bronze até 57 kg", text: "Silvana Mayara Cardoso Fernandes aparece entre as medalhistas de bronze na prova feminina K44 até 57 kg. A tabela por delegação permite conferir a soma das duas medalhas brasileiras.", reference: { ...ipcResults, locator: 'Events and Medallists · Women’s -57kg K44 e Medal Standings, BRA' } },
+    ],
+    keyTakeaways: ["Registre a edição e a classe ao citar um pódio.", "Confira o total por país e os resultados individuais."],
+    variants: ["Ana Carolina Moura", "Silvana Fernandes", "Brasil"],
+    relatedLibrarySlugs: ["iron-quadro-de-medalhas", "iron-taekwondo-no-brasil"],
+  }),
+  entry({
+    slug: "iron-codigo-antidopagem",
+    title: "Quem estabelece as regras de antidopagem",
+    subtitle: "O Código Mundial e sua aplicação no Brasil",
+    level: "intermediario", topic: "Cultura e prática",
+    summary: "O Código Mundial Antidopagem reúne princípios comuns às organizações esportivas. A ABCD explica como eles chegam ao sistema brasileiro.",
+    sections: [
+      { title: "Para que serve o Código", text: "A Agência Mundial Antidopagem mantém o Código. Os padrões internacionais detalham áreas como educação, testes, laboratórios e proteção de dados. Uma dúvida sobre procedimento pode exigir consultar o padrão correspondente.", reference: code },
+      { title: "Onde esclarecer uma questão no Brasil", text: "A ABCD atua na implementação das políticas nacionais. A Justiça Desportiva Antidopagem tem competência de julgamento. Essa distinção ajuda a reconhecer a finalidade de uma cartilha educativa e a de uma decisão disciplinar.", reference: code },
+    ],
+    keyTakeaways: ["Identifique o órgão que produziu o documento.", "Procure o padrão internacional do assunto em estudo."],
+    variants: ["ABCD", "WADA", "Jogo limpo"],
+    relatedLibrarySlugs: ["iron-direitos-do-atleta", "iron-responsabilidade-estrita"],
+  }),
+  entry({
+    slug: "iron-direitos-do-atleta",
+    title: "Direitos e deveres na coleta de amostras",
+    subtitle: "O que o atleta pode perguntar e solicitar",
+    level: "basico", topic: "Cultura e prática",
+    summary: "A orientação brasileira descreve como o atleta pode acompanhar o procedimento e participar dele com informação e apoio.",
+    sections: [
+      { title: "Apoio e comunicação", text: "O atleta pode pedir esclarecimentos sobre a coleta, contar com um representante e solicitar intérprete quando necessário. A ABCD também prevê pedidos de adaptação para menores e pessoas com deficiência.", reference: rights },
+      { title: "Identificação e acompanhamento", text: "Entre os deveres descritos estão identificar-se com documento com foto e permanecer à vista do oficial ou escolta durante o procedimento. Um pedido de prazo deve ter motivo válido e depende da decisão do oficial.", reference: rights },
+    ],
+    keyTakeaways: ["Saiba a quem dirigir uma dúvida no momento da coleta.", "Consulte a orientação da ABCD sobre adaptações."],
+    variants: ["Coleta de amostras", "Intérprete", "Representante"],
+    relatedLibrarySlugs: ["iron-codigo-antidopagem", "iron-uso-terapeutico"],
+  }),
+  entry({
+    slug: "iron-responsabilidade-estrita",
+    title: "Responsabilidade estrita no esporte",
+    subtitle: "O alcance do artigo sobre presença de substância",
+    level: "avancado", topic: "Cultura e prática",
+    summary: "A ABCD usa a expressão responsabilidade estrita ao explicar a presença de uma substância proibida, de seus metabólitos ou marcadores na amostra do atleta.",
+    sections: [
+      { title: "O que precisa ser demonstrado", text: "Para caracterizar a violação por presença descrita no artigo 2.1, a página da ABCD esclarece que a intenção do atleta não é requisito. O alcance dessa afirmação é o tipo de violação explicado na fonte.", reference: liability },
+      { title: "Uma pergunta para a equipe", text: "O material educativo orienta o atleta a comunicar à equipe médica que está sujeito às regras antidopagem. Dúvidas sobre tratamentos devem ser discutidas com profissionais habilitados e, quando aplicável, com a organização antidopagem.", reference: liability },
+    ],
+    keyTakeaways: ["Associe o conceito ao artigo e ao fato analisado.", "Leve dúvidas sobre tratamento à equipe responsável."],
+    variants: ["Responsabilidade estrita", "Artigo 2.1"],
+    relatedLibrarySlugs: ["iron-codigo-antidopagem", "iron-uso-terapeutico"],
+  }),
+  entry({
+    slug: "iron-uso-terapeutico",
+    title: "O que é uma autorização de uso terapêutico",
+    subtitle: "Quem emite o documento e qual é seu alcance",
+    level: "intermediario", topic: "Cultura e prática",
+    summary: "A autorização de uso terapêutico permite, nas condições aprovadas, o uso de uma substância ou método proibido por razão médica.",
+    sections: [
+      { title: "Quem autoriza", text: "A organização antidopagem emite a AUT para um caso específico. A avaliação envolve a condição médica e a existência de alternativa permitida. Quem precisa de tratamento deve buscar orientação clínica e consultar o procedimento competente.", reference: therapeutic },
+      { title: "O que conferir no documento", text: "A validade e as condições fazem parte da autorização. Uma receita registra uma decisão clínica, enquanto a AUT documenta a decisão da organização antidopagem para a finalidade esportiva.", reference: therapeutic },
+    ],
+    keyTakeaways: ["Identifique a organização competente para o caso.", "Confira a validade e as condições do documento."],
+    variants: ["AUT", "Uso terapêutico", "TUE"],
+    relatedLibrarySlugs: ["iron-direitos-do-atleta", "iron-responsabilidade-estrita"],
+  }),
+  entry({
+    slug: 'iron-palgwae-em-documentos', title: 'Palgwae nos documentos históricos',
+    subtitle: 'Como interpretar a cronologia das formas nas escolas coreanas',
+    level: 'avancado', topic: 'História e instituições',
+    summary: 'Uma cronologia de uso associativo e a história de uma escola podem ter datas diferentes. Um estudo de manuais antigos mostra como ler essas duas escalas.',
+    sections: [
+      { title: 'O que mudou nos exames', text: 'Moenig, Cho e Kwak comparam manuais antigos e situam em 1967 a criação dos Palgwae pela associação coreana para graduações de faixas coloridas. A cronologia da figura 3 situa a introdução subsequente dos Taegeuk em 1971.', reference: palgwaeHistoryReference },
+      { title: 'O que a cronologia permite concluir', text: 'A nota da figura registra que várias escolas continuaram usando conjuntos distintos de formas. Ao estudar uma linhagem específica, procure um programa de graduação datado daquela escola. A cronologia geral ajuda a formular a pergunta; a data local depende do documento escolar.', reference: { ...palgwaeHistoryReference, locator: 'p. 169, figura 3, nota abaixo da linha do tempo' } },
+    ],
+    keyTakeaways: ['Identifique a instituição que organizava o exame.', 'Associe cada afirmação sobre a escola ao documento local.'],
+    variants: ['História dos Palgwae', 'Linhagens e currículos'],
+    relatedLibrarySlugs: ['palgwae-contexto-historico', 'iron-historiografia-tradicao-fontes'],
   }),
 ];

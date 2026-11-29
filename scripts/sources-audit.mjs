@@ -60,19 +60,49 @@ export async function auditSourceInventory(file=sourceFile) {
   return validateSourceInventory(JSON.parse(content));
 }
 
+export function compareSourceInventories(before, after) {
+  validateSourceInventory(before);
+  validateSourceInventory(after);
+  const previous = new Map(before.sources.map(source => [source.id, source]));
+  const current = new Map(after.sources.map(source => [source.id, source]));
+  const changed = [];
+  for (const [id, source] of current) {
+    const old = previous.get(id);
+    if (!old) continue;
+    const fields = Object.keys(source).filter(field => {
+      const a = old[field], b = source[field];
+      return typeof a === "string" && typeof b === "string" ? a.normalize("NFC") !== b.normalize("NFC") : a !== b;
+    });
+    for (const field of Object.keys(old)) if (!Object.hasOwn(source, field)) fields.push(field);
+    if (fields.length) changed.push({ id, fields: fields.sort() });
+  }
+  return {
+    added: [...current.keys()].filter(id => !previous.has(id)).sort(),
+    removed: [...previous.keys()].filter(id => !current.has(id)).sort(),
+    changed: changed.sort((a, b) => a.id.localeCompare(b.id)),
+  };
+}
+
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  const invalid = process.argv.slice(2).filter(a => !["--offline", "--json", "--check"].includes(a));
-  if (invalid.length) {
-    console.error("Somente --offline, --check e --json são aceitos; este validador nunca acessa a rede.");
-    process.exitCode = 2;
-  } else {
-    try {
-      const summary = await auditSourceInventory();
-      if (process.argv.includes("--json")) console.log(JSON.stringify({ok:true,...summary},null,2));
-      else console.log(`PASS: ${summary.count} fontes catalogadas; somente metadados, nenhuma imagem pública, sem rede e sem escrita remota.`);
-    } catch (error) {
-      console.error("FAIL:", error instanceof Error ? error.message : String(error));
-      process.exitCode = 1;
+  try {
+    const args = process.argv.slice(2);
+    const pos = args.indexOf("--diff");
+    let baseline;
+    if (pos >= 0) {
+      const filename = args[pos + 1];
+      if (!filename || filename.startsWith("--")) throw new Error("--diff exige o caminho de um inventário JSON anterior.");
+      baseline = JSON.parse(await readFile(filename, "utf8"));
+      args.splice(pos, 2);
     }
+    if (args.some(arg => !["--offline", "--json", "--check"].includes(arg))) throw new Error("Opção desconhecida.");
+    const current = JSON.parse(await readFile(sourceFile, "utf8"));
+    const summary = validateSourceInventory(current);
+    if (pos >= 0) {
+      console.log(JSON.stringify({ ok: true, ...summary, diff: compareSourceInventories(baseline, current) }, null, 2));
+    } else if (args.includes("--json")) console.log(JSON.stringify({ ok: true, ...summary }, null, 2));
+    else console.log(`PASS: ${summary.count} fontes catalogadas; somente metadados, nenhuma imagem pública, sem rede e sem escrita remota.`);
+  } catch (error) {
+    console.error("FAIL:", error instanceof Error ? error.message : String(error));
+    process.exitCode = 1;
   }
 }

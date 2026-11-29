@@ -32,7 +32,7 @@ export default function GlossaryApp({fundamentals=false}:{fundamentals?:boolean}
    <label className="field glossary-search">Buscar palavra ou expressão<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Busque em português, coreano ou romanização"/></label>
    {data.words.length===0?<div className="empty"><h2>Uma palavra de cada vez</h2><p>Os termos do glossário morfológico serão disponibilizados após conferência individual das fontes. Enquanto isso, consulte mais de cem fichas já publicadas em português, coreano e romanização na Biblioteca.</p><div className="actions"><a className="inline-link" href="/biblioteca">Buscar nas 7 áreas da Biblioteca →</a><a className="inline-link" href="/biblioteca/iron/iron-morfologia-terminologia">Como ler nomes técnicos em coreano →</a><a className="inline-link" href="/fundamentos/alturas-e-direcoes">Conhecer os fundamentos →</a></div></div>:<>
     <label className="field glossary-search">
-      Classe da palavra
+      <span>Classe da palavra</span>
       <select value={kind} onChange={event => setKind(event.target.value)}>
         <option value="">Todas as classes</option>
         {availableKinds.map(([value, label]) => <option value={value} key={value}>{label}</option>)}

@@ -35,6 +35,7 @@ type Location = {
   view: View;
   detailView: View;
   zoom: boolean;
+  catalog?: boolean;
 };
 const initial: Location = {
   area: "hands",
@@ -317,6 +318,7 @@ export default function Atlas() {
           area: region && isArea(region) ? region : "hands",
           view,
           zoom: p.get("zoom") === "1",
+          catalog: p.get("catalogo") === "1" && isCatalogConfigured(),
           detailView: p.get("detail") === "back" ? "back" : "front",
         });
         setReady(true);
@@ -342,6 +344,7 @@ export default function Atlas() {
           setLocation({
             area: data.atlas_area,
             region: data.slug,
+            catalog: true,
             view,
             zoom: true,
             detailView:
@@ -388,11 +391,12 @@ export default function Atlas() {
       p.set("zoom", "1");
       p.set("detail", next.detailView);
     }
+    if (next.catalog && !next.region) p.set("catalogo", "1");
     if (next.area === 'hands' && termSlug && getHandTerm(termSlug)) p.set('term', termSlug);
     window.history.pushState(null, "", window.location.pathname + "?" + p);
   };
-  const curatedFoot = location.area === 'feet';
-  const publicRegions = publicRegionsByArea[location.area];
+  const publicRegions = location.catalog ? undefined : publicRegionsByArea[location.area];
+  const curatedFoot = location.area === 'feet' && Boolean(publicRegions);
   const regions = publicRegions ?? catalogRegions;
   useEffect(() => {
     if (!ready) return;
@@ -450,7 +454,7 @@ export default function Atlas() {
   }, [selected?.id, curatedHand, publicRegions, retry]);
   const close = () => navigate({ ...location, zoom: false, region: null });
   const choose = (area: Area) =>
-    navigate({ ...location, area, region: null, zoom: false });
+    navigate({ ...location, area, region: null, zoom: false, catalog: false });
   const chooseHandTerm = (termSlug: string) => {
     const region = getHandRegionForTerm(termSlug);
     if (region) {
@@ -485,7 +489,7 @@ export default function Atlas() {
   const preview = areas.find((a) => a.id === (hovered || location.area))!;
   const hasCuratedBodyInspector =
     location.area === "arms" || location.area === "head" || location.area === "torso" || location.area === "legs";
-  const renderBodyInspection = hasCuratedBodyInspector
+  const renderBodyInspection = hasCuratedBodyInspector && publicRegions
     ? (region: BodyRegion) => (
         <>
           {renderBodyRegionInspector(location.area, region, location.view)}
@@ -680,6 +684,9 @@ export default function Atlas() {
               </a>
             </p>
           </>
+        )}
+        {publicRegions && isCatalogConfigured() && (
+          <a className="inline-link" href={`/atlas?region=${location.area}&catalogo=1`}>Consultar regiões do catálogo</a>
         )}
         {!curatedHand && !curatedFoot && !publicRegions && (
           <AtlasCatalogSidebar

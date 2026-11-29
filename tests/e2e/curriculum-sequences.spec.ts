@@ -11,6 +11,8 @@ test('currículo local suporta intervalos de Sebon por graduação (1 a 5 e 1 a 
   await firstGrade.getByRole('button', { name: 'Adicionar conteúdo', exact: true }).click();
   await firstGrade.getByLabel('Conteúdo', { exact: true }).fill('Combate combinado inicial');
   await firstGrade.getByLabel('Tipo de requisito', { exact: true }).selectOption('matchuo-kyorugi');
+  await firstGrade.getByLabel('Etapas da escola (uma por linha)').fill('Confirmar a sequência com o professor.\nRegistrar a variação da turma.');
+  await firstGrade.getByLabel('Referência do requisito (link HTTPS opcional)').fill('https://example.org/curriculo');
   await firstGrade.getByRole('button', { name: 'Intervalo 1 a 5', exact: true }).click();
 
   await page.getByRole('button', { name: 'Adicionar graduação', exact: true }).click();
@@ -28,6 +30,9 @@ test('currículo local suporta intervalos de Sebon por graduação (1 a 5 e 1 a 
   await page.reload();
   await expect(page.getByText('Sebon Kyorugi · 1 a 5', { exact: true })).toBeVisible();
   await expect(page.getByText('Sebon Kyorugi · 1 a 10', { exact: true })).toBeVisible();
+  await expect(page.getByText('Etapas da escola · 2')).toBeVisible();
+  await expect(page.locator('ol li').filter({hasText:'Registrar a variação da turma.'})).toBeVisible();
+  await expect(page.getByRole('link', {name:'Referência da escola para Combate combinado inicial'})).toHaveAttribute('href','https://example.org/curriculo');
   await expect(page.getByRole('link', { name: 'Consultar Sebon Kyorugi na biblioteca', exact: true })).toHaveCount(2);
   await page.getByRole('link', { name: 'Consultar Sebon Kyorugi na biblioteca', exact: true }).first().click();
   await expect(page).toHaveURL(/\/biblioteca\/matchuo-kyorugi\/sebon-kyorugi$/);

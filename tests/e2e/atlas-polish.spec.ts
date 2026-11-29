@@ -24,7 +24,7 @@ test("tooltip em cascata permanece fora do desenho, no maior espaço disponível
   // Esperar o registro publicado evita medir o recorte provisório durante a carga.
   await expect(cutout).toHaveAttribute('aria-label',sonnal.name_pt);
   if(isMobile)await cutout.tap();else await cutout.hover();
-  const tip=page.getByRole("tooltip");
+  const tip=page.getByRole("region", {name: "Detalhes da região selecionada"}).locator(".surface-tooltip");
   await expect(tip).toContainText("Sonnal");
   await expect(tip).toContainText("Borda externa da mão");
   await expect(tip.locator('[lang="ko"]')).toHaveText('손날');

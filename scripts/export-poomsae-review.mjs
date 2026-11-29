@@ -6,10 +6,11 @@ import { parsePoomsaeDossier } from '../src/lib/poomsae-dossier.ts';
 
 import { readLocalPoomsaeDossiers } from '../src/lib/poomsae-local-files.ts';
 
-const outputPath = fileURLToPath(new URL('../review-output/revisao-docente-taegeuk-1-e-2.md', import.meta.url));
-if (process.argv.length > 2) {
-  throw new Error('O exportador usa um destino fixo em review-output e não aceita argumentos posicionais.');
+const [filename = 'revisao-docente-taegeuk-1-e-2.md', ...extra] = process.argv.slice(2);
+if (extra.length || !/^[a-zA-Z0-9][a-zA-Z0-9._-]*\.md$/.test(filename)) {
+  throw new Error('Use um nome de arquivo .md simples dentro de review-output.');
 }
+const outputPath = fileURLToPath(new URL('../review-output/' + filename, import.meta.url));
 
 function cite({ institution, url, page, locator }) {
   const href = new URL(url);
@@ -79,5 +80,5 @@ const sections = [
 ];
 
 mkdirSync(dirname(outputPath), { recursive: true });
-writeFileSync(outputPath, sections.join('\n\n') + '\n', 'utf8');
+writeFileSync(outputPath, sections.join('\n\n') + '\n', { encoding: 'utf8', flag: 'wx', mode: 0o600 });
 console.log('Ficha gerada em', outputPath);

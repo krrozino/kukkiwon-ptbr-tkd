@@ -6,7 +6,7 @@ const mockRegion = {
   name_pt:longName,detail_view:"both",detail_x:68,detail_y:68,
 };
 
-for (const width of [375,1280]) {
+for (const width of [320, 375, 768, 1280, 1440]) {
   test(`inspetor acomoda título comprido sem recortar texto (viewport ${width}px)`, async({page})=>{
     await page.setViewportSize({width,height:820});
     await page.route("**/rest/v1/**",route=>{
@@ -17,7 +17,7 @@ for (const width of [375,1280]) {
     const legend=page.locator('[data-legend-zone="sonnal"]');
     await expect(legend).toHaveAttribute("aria-label",longName);
     await legend.click();
-    const tip=page.getByRole("tooltip");
+    const tip=page.getByRole("region", {name: "Detalhes da região selecionada"}).locator(".surface-tooltip");
     await expect(tip).toContainText(longName);
     const title=tip.locator("strong");
     await expect(title).toHaveText(longName);

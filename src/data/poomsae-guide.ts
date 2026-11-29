@@ -777,14 +777,17 @@ const koreanFormNames: Readonly<Record<string, string>> = {
   ilyeo: '일여',
 };
 
-const kukkiwonKoreanIndex =
-  'https://www.kukkiwon.or.kr/base/board/list?boardManagementNo=37&menuLevel=3&menuNo=62';
+const koreanBoards: Readonly<Record<string, number>> = {
+  'taegeuk-1-jang': 980, 'taegeuk-2-jang': 981, 'taegeuk-3-jang': 982, 'taegeuk-4-jang': 983,
+  'taegeuk-5-jang': 984, 'taegeuk-6-jang': 985, 'taegeuk-7-jang': 986, 'taegeuk-8-jang': 987,
+  koryo: 988, keumgang: 989, taebaek: 990, pyongwon: 991, shipjin: 992,
+  jitae: 993, chonkwon: 994, hansu: 995, ilyeo: 996,
+};
 
 export function getPoomsaeKoreanIdentity(guide: PoomsaeFormGuide) {
+  const board = koreanBoards[guide.slug];
   return {
     hangul: koreanFormNames[guide.slug],
-    url: guide.slug === 'koryo'
-      ? 'https://www.kukkiwon.or.kr/base/board/read?boardManagementNo=37&boardNo=988&menuLevel=3&menuNo=62'
-      : kukkiwonKoreanIndex + (guide.kind === 'taegeuk' && guide.number <= 6 ? '&page=2' : ''),
+    url: `https://www.kukkiwon.or.kr/base/board/read?boardManagementNo=37&boardNo=${board}&menuLevel=3&menuNo=62`,
   };
 }

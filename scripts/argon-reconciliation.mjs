@@ -144,10 +144,11 @@ export function loadExistingInventory(root = ROOT) {
   for (const [categoryId, relPath] of guideFiles) {
     const src = readFileSync(join(root, relPath), 'utf8');
     const seen = new Set();
-    for (const match of src.matchAll(/^\s{4}slug:\s*'([a-z0-9-]+)'/gm)) {
-      if (!seen.has(match[1])) {
-        seen.add(match[1]);
-        output.push({ slug: match[1], origin: 'library:' + categoryId, state: 'published_library_guide' });
+    for (const match of src.matchAll(/^\s*slug:\s*(["'])([a-z0-9-]+)\1/gm)) {
+      const slug = match[2];
+      if (!seen.has(slug)) {
+        seen.add(slug);
+        output.push({ slug, origin: 'library:' + categoryId, state: 'published_library_guide' });
       }
     }
   }

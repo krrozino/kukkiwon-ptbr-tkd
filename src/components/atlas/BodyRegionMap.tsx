@@ -55,7 +55,7 @@ export default function BodyRegionMap({area,view,regions,selected,onSelect,rende
           const [anchorX,anchorY]=view==='back'&&zone.backAnchor?zone.backAnchor:zone.anchor;
           return <g key={zone.id} data-region={zone.id} data-anchor-x={anchorX} data-anchor-y={anchorY} role="button" tabIndex={0}
           aria-label={label(zone)} aria-pressed={active===zone.id}
-          aria-controls={renderInspection?inspectorId:undefined}
+          aria-controls={inspectorId}
           className={'surface-cutout '+(active===zone.id?'selected':'')}
           style={{'--surface-color':zone.color} as CSSProperties}
           onPointerEnter={e=>{if(e.pointerType==='mouse')setHover(zone.id);}}
@@ -70,22 +70,22 @@ export default function BodyRegionMap({area,view,regions,selected,onSelect,rende
       </g>
       <BodyAreaFeatureOverlay area={area} view={view}/>
     </svg>
-    <section id={renderInspection?inspectorId:undefined} className="surface-inspector" aria-label="Detalhes da região selecionada">
-      {focused||lastSelection?<div role={renderInspection&&record?undefined:'tooltip'} className={'surface-tooltip'+(record?'':' surface-tooltip-compact')} key={lastSelection?.id??focused?.id}>
-        {renderInspection&&record?renderInspection(record):record?<><strong>{record.name_pt}</strong><span>{inspectedDetail?.term.romanization||'Identificação em consulta'}</span>
-          <span lang="ko">{inspectedDetail?.term.hangul||'Hangul em consulta'}</span>
-          <span>Pronúncia: {inspectedDetail?.term.pronunciation_pt||'ainda não conferida'}</span>
+    <section id={inspectorId} className="surface-inspector" aria-label="Detalhes da região selecionada">
+      {focused||lastSelection?<div className={'surface-tooltip'+(record?'':' surface-tooltip-compact')} key={lastSelection?.id??focused?.id}>
+        {renderInspection&&record?renderInspection(record):record?<><strong>{record.name_pt}</strong>{inspectedDetail?.term.romanization && <span>{inspectedDetail.term.romanization}</span>}
+          {inspectedDetail?.term.hangul && <span lang="ko">{inspectedDetail.term.hangul}</span>}
+          {inspectedDetail?.term.pronunciation_pt && <span>Pronúncia: {inspectedDetail.term.pronunciation_pt}</span>}
           <small>{inspectedDetail?.term.definition_pt?.slice(0,160)||'Consulte as referências desta região.'}</small>
           <a className="inline-link" href={'/tecnica?slug='+encodeURIComponent(record.slug)}>Abrir ficha técnica →</a>
           <AtlasSourceEvidence kind="technical" sources={inspectedDetail?.sources}/>
-        </>:<><strong>{illustration?.title||'Região anatômica ilustrativa'}</strong><span>{illustration?.description||'Região selecionada na ilustração.'}</span><small>Descrição anatômica para estudo; a nomenclatura técnica ainda exige conferência.</small><AtlasSourceEvidence kind="illustrative"/></>}
+        </>:<><strong>{illustration?.title||'Região anatômica ilustrativa'}</strong><span>{illustration?.description||'Região selecionada na ilustração.'}</span><small>Descrição anatômica para estudo.</small><AtlasSourceEvidence kind="illustrative"/></>}
       </div>:<div className="surface-placeholder" aria-hidden="true"><span className="surface-placeholder-icon">◎</span><strong>Explore as áreas coloridas</strong><small>Selecione uma zona no desenho ou na legenda.</small></div>}
     </section>
     <nav className="surface-legend" aria-label="Selecionar zona ilustrada">
       <div className="surface-legend-heading"><strong>Mapa das áreas</strong><small>{zones.length} zonas nesta vista</small></div>
       <div className="surface-legend-items">{zones.map(z=><button key={z.id} data-legend-zone={z.id}
         className={'surface-legend-button'+(active===z.id?' selected':'')} aria-label={label(z)} aria-pressed={active===z.id}
-        aria-controls={renderInspection?inspectorId:undefined}
+        aria-controls={inspectorId}
         onFocus={()=>{if(!active)setHover(z.id);else setHover(null);}} onMouseEnter={()=>setHover(z.id)} onClick={()=>choose(z)}>
         <span className="surface-swatch" aria-hidden="true" style={{backgroundColor:z.color}}/><span>{label(z)}</span>
       </button>)}</div>

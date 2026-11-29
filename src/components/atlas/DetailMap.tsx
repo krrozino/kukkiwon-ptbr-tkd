@@ -39,6 +39,7 @@ export default function DetailMap({
   renderInspection,
 }: Props) {
   const hand = area === "hands";
+  const inspectorId = useId();
   const clipId = useId().replace(/:/g, "") + "-anatomy";
   const canvasRef=useRef<HTMLDivElement>(null);
   const [placement,setPlacement]=useState<"side"|"below">("below");
@@ -63,7 +64,7 @@ export default function DetailMap({
     setHover(null);
     setVisualSelection(null);
   }, [area, view]);
-  // Reserve a separate region for the tooltip: never cover the anatomical surface.
+  // Reserve a separate region for the inspector: never cover the anatomical surface.
   useEffect(()=>{
     const update=()=>{
       const width=canvasRef.current?.getBoundingClientRect().width ?? 0;
@@ -194,10 +195,7 @@ export default function DetailMap({
               tabIndex={0}
               aria-label={focusName(r, visible.indexOf(r))}
               aria-pressed={activeSlug === r.slug}
-              aria-describedby={
-                !renderInspection && focused?.slug === r.slug ? "surface-tooltip" : undefined
-              }
-              aria-controls={renderInspection ? "surface-tooltip" : undefined}
+              aria-controls={inspectorId}
               className={
                 "surface-cutout " + (activeSlug === r.slug ? "selected" : "")
               }
@@ -242,21 +240,18 @@ export default function DetailMap({
           />
         )}
       </svg>
-      <section className="surface-inspector" aria-label="Detalhes da região selecionada">
+      <section id={inspectorId} className="surface-inspector" aria-label="Detalhes da região selecionada">
         {focused ? (
           <div
-            id="surface-tooltip"
             key={focused.slug}
-            role={renderInspection ? "region" : "tooltip"}
-            aria-label={renderInspection ? "Informações da região" : undefined}
             className={"surface-tooltip" + (regionSlugs.has(focused.slug) ? "" : " surface-tooltip-compact")}
             data-placement={placement}
           >
             {renderInspection ? renderInspection(focused) : regionSlugs.has(focused.slug) ? (
               <>
                 <strong>{focused.name_pt}</strong>
-                <span>{inspectedDetail?.term.romanization || "Identificação em consulta"}</span>
-                <span lang="ko">{inspectedDetail?.term.hangul || "Hangul em consulta"}</span>
+                {inspectedDetail?.term.romanization && <span>{inspectedDetail.term.romanization}</span>}
+                {inspectedDetail?.term.hangul && <span lang="ko">{inspectedDetail.term.hangul}</span>}
                 {inspectedDetail?.term.pronunciation_pt && <span>Pronúncia: {inspectedDetail.term.pronunciation_pt}</span>}
                 <small>{inspectedDetail?.term.definition_pt?.slice(0, 160) || "Consulte os vínculos desta superfície."}</small>
                 <a className="inline-link" href={`/tecnica?slug=${encodeURIComponent(focused.slug)}`}>Abrir ficha técnica →</a>
@@ -266,7 +261,7 @@ export default function DetailMap({
               <>
                 <strong>{zoneCopy[focused.slug]?.title || "Região anatômica ilustrativa"}</strong>
                 <span>{zoneCopy[focused.slug]?.description || "Região selecionada no desenho."}</span>
-                <small>Descrição anatômica para estudo. A nomenclatura técnica exige conferência documental.</small>
+                <small>Descrição anatômica para estudo.</small>
                 <AtlasSourceEvidence kind="illustrative" />
               </>
             )}

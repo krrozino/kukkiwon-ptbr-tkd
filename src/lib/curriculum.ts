@@ -55,6 +55,8 @@ export type Requirement = {
   sequenceType?: SequenceType;
   sequenceStart?: number;
   sequenceEnd?: number;
+  sequenceOutline?: string;
+  referenceUrl?: string;
 };
 export type Grade = { id: string; name: string; requirements: Requirement[] };
 export type Curriculum = {
@@ -132,6 +134,13 @@ export function parseCurriculum(v: unknown): Curriculum {
         ) {
           throw new Error("Intervalo de sequência inválido (use números inteiros entre 1 e 100).");
         }
+      }
+      if (r.sequenceOutline !== undefined && !text(r.sequenceOutline, 3000)) {
+        throw new Error("Descreva as etapas em até 3000 caracteres.");
+      }
+      if (r.referenceUrl !== undefined &&
+          (!text(r.referenceUrl, 2000) || (r.referenceUrl !== "" && !safeMediaUrl(r.referenceUrl)))) {
+        throw new Error("Informe uma referência HTTPS válida para o requisito.");
       }
       rids.add(r.id);
     }

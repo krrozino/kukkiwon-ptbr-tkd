@@ -62,27 +62,27 @@ export default function IronStudyPanel() {
     window.dispatchEvent(new PopStateEvent('popstate'));
   }
 
-  function selectAnswer(questionId: string, optionIndex: number) {
-    const next = { ...answers, [questionId]: optionIndex };
+  function saveAnswers(next: Record<string, number>) {
     setAnswers(next);
     try {
-      localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(next));
+      if (Object.keys(next).length) localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(next));
+      else localStorage.removeItem(QUIZ_STORAGE_KEY);
       setStorageUnavailable(false);
     } catch {
       setStorageUnavailable(true);
     }
   }
 
+  function selectAnswer(questionId: string, optionIndex: number) {
+    saveAnswers({ ...answers, [questionId]: optionIndex });
+  }
+
   function resetQuiz() {
-    setAnswers({});
+    const next = { ...answers };
+    for (const question of filteredQuestions) delete next[question.id];
+    saveAnswers(next);
     setReviewIds(null);
     setPage(0);
-    try {
-      localStorage.removeItem(QUIZ_STORAGE_KEY);
-      setStorageUnavailable(false);
-    } catch {
-      setStorageUnavailable(true);
-    }
   }
 
   const filteredQuestions = ironQuizQuestions.filter((question) =>
@@ -102,6 +102,10 @@ export default function IronStudyPanel() {
       .map(({ id }) => id));
     setPage(0);
   }
+
+  let resetLabel = 'Reiniciar revisão';
+  if (topic) resetLabel = 'Reiniciar este assunto';
+  else if (selectedLevel !== 'all') resetLabel = 'Reiniciar este nível';
 
   return (
     <section className="iron-study-panel" aria-label="Trilha de níveis e revisão de teoria">
@@ -124,17 +128,17 @@ export default function IronStudyPanel() {
             <p>Cada resposta inclui uma explicação, a ficha de estudo e a fonte.</p>
           </div>
           <div className="iron-quiz-score">
-            <span role="status">
+            <output>
               Respondidas <strong>{answeredCount}/{filteredQuestions.length}</strong> · Acertos <strong>{correctCount}</strong>
-            </span>
-            {Object.keys(answers).length > 0 && (
-              <button type="button" className="button button-outline" onClick={resetQuiz}>Reiniciar revisão</button>
+            </output>
+            {answeredCount > 0 && (
+              <button type="button" className="button button-outline" onClick={resetQuiz}>{resetLabel}</button>
             )}
           </div>
         </div>
         <div className="iron-quiz-filters">
           <label>
-            Assunto das questões
+            <span>Assunto das questões</span>
             <select value={topic} onChange={(event) => {
               setTopic(event.target.value);
               setReviewIds(null);
@@ -149,33 +153,34 @@ export default function IronStudyPanel() {
             {reviewIds === null ? 'Revisar erros' : 'Voltar a todas as questões'}
           </button>
         </div>
-        {storageUnavailable && <p role="status">As respostas estão disponíveis nesta página. O navegador bloqueou o armazenamento local.</p>}
+        {storageUnavailable && <output>As respostas estão disponíveis nesta página. O navegador bloqueou o armazenamento local.</output>}
         {reviewIds !== null && <p>Revisão de erros · {displayedQuestions.length} questões selecionadas</p>}
-        {!pageQuestions.length && <p role="status">Nenhuma questão para este filtro. Escolha outro nível ou assunto.</p>}
+        {!pageQuestions.length && <output>Nenhuma questão para este filtro. Escolha outro nível ou assunto.</output>}
         <div className="iron-quiz-grid">
           {pageQuestions.map((question) => {
             const { id, level, topic, options, correctIndex, reference } = question;
             const chosen = answers[id];
             const isCorrect = chosen === correctIndex;
+            const selectedClass = isCorrect ? 'iron-option-btn is-correct' : 'iron-option-btn is-wrong';
             return (
               <article className="iron-quiz-card" key={id}>
                 <p className="eyebrow">{LEVEL_INFO[level].filter} · {topic}</p>
                 <h3>{question.question}</h3>
-                <div className="iron-quiz-options" role="group" aria-label={question.question}>
+                <fieldset className="iron-quiz-options" aria-label={question.question}>
                   {options.map((option, index) => {
                     const selected = chosen === index;
                     return (
                       <button key={option} type="button"
-                        className={`iron-option-btn${selected ? (isCorrect ? ' is-correct' : ' is-wrong') : ''}`}
+                        className={selected ? selectedClass : 'iron-option-btn'}
                         aria-pressed={selected} onClick={() => selectAnswer(id, index)}>
                         {option}
                       </button>
                     );
                   })}
-                </div>
+                </fieldset>
                 {chosen !== undefined && (
                   <div className="iron-quiz-feedback">
-                    <p role="status"><strong>{isCorrect ? 'Correto:' : 'Releia com atenção:'}</strong> {question.explanation}</p>
+                    <output><strong>{isCorrect ? 'Correto:' : 'Releia com atenção:'}</strong> {question.explanation}</output>
                     <a className="inline-link" href={`/biblioteca/iron/${question.relatedSlug}`}>Abrir ficha de referência →</a>
                     <a className="inline-link" href={reference.url} target="_blank" rel="noopener noreferrer">
                       {reference.institution} · {reference.locator} ↗
@@ -191,7 +196,7 @@ export default function IronStudyPanel() {
             <button type="button" className="button button-outline" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>
               Página anterior
             </button>
-            <span role="status">Página {currentPage + 1} de {pageCount}</span>
+            <output>Página {currentPage + 1} de {pageCount}</output>
             <button type="button" className="button button-outline" disabled={currentPage === pageCount - 1} onClick={() => setPage(currentPage + 1)}>
               Próxima página
             </button>

@@ -1,11 +1,25 @@
 import {readFileSync} from "node:fs";
 import {describe,it,expect} from "vitest";
-import {auditSourceInventory,validateSourceInventory} from "../scripts/sources-audit.mjs";
+import {auditSourceInventory,compareSourceInventories,validateSourceInventory} from "../scripts/sources-audit.mjs";
 
 const fixture=JSON.parse(readFileSync(new URL("../content/research/source-registry-2026-11-06.json",import.meta.url),"utf8"));
 const clone=()=>structuredClone(fixture);
 
 describe("source registry: pesquisa sem publicação",()=>{
+  it("compara snapshots por ID e normaliza Unicode sem confundir alteração com reordenação", () => {
+    const before = clone(), after = clone();
+    after.sources.reverse();
+    before.sources[0].notes = "edição";
+    after.sources.find(s => s.id === before.sources[0].id).notes = "edição".normalize("NFD");
+    expect(compareSourceInventories(before, after)).toEqual({added: [], removed: [], changed: []});
+    const removed = after.sources.shift().id;
+    const item = after.sources[0];
+    item.title += " (corrigido)";
+    after.sources.push({...item, id: "TESTE-NOVA", url: item.url + (item.url.includes("?") ? "&" : "?") + "edition=2"});
+    expect(compareSourceInventories(before, after)).toEqual({
+      added: ["TESTE-NOVA"], removed: [removed], changed: [{id: item.id, fields: ["title"]}],
+    });
+  });
   it("aceita fontes reais e exige pesquisa estritamente offline",async()=>{
     const audit=await auditSourceInventory();
     expect(audit.count).toBe(8);

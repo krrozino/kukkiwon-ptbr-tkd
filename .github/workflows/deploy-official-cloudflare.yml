@@ -10,7 +10,6 @@ on:
       versao:
         description: "Tag da release (deve coincidir com package.json)"
         required: true
-        default: "v0.1.0"
         type: string
       criar_release:
         description: "Registrar GitHub Release após deploy e teste HTTP"
