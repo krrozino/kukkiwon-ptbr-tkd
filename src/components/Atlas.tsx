@@ -295,7 +295,7 @@ export default function Atlas() {
     [ready, setReady] = useState(false);
   const [hovered, setHovered] = useState<Area | null>(null),
     [catalogRegions, setRegions] = useState<BodyRegion[]>([]);
-  const [links, setLinks] = useState<RegionTerm[]>([]),
+  const [regionLinks, setRegionLinks] = useState<{ regionId: string; items: RegionTerm[] } | null>(null),
     [loading, setLoading] = useState(false),
     [linksLoading, setLinksLoading] = useState(false);
   const [error, setError] = useState(""),
@@ -319,7 +319,8 @@ export default function Atlas() {
       controller = currentController;
       const p = new URLSearchParams(window.location.search),
         region = p.get("region"),
-        view = p.get("view") === "back" ? "back" : "front";
+        view = p.get("view") === "back" ? "back" : "front",
+        catalog = p.get("catalogo") === "1" && isCatalogConfigured();
       setNotice("");
       setReady(false);
       if (!region || isArea(region)) {
@@ -329,7 +330,7 @@ export default function Atlas() {
           area: region && isArea(region) ? region : "hands",
           view,
           zoom: p.get("zoom") === "1",
-          catalog: p.get("catalogo") === "1" && isCatalogConfigured(),
+          catalog,
           detailView: p.get("detail") === "back" ? "back" : "front",
         });
         setReady(true);
@@ -338,7 +339,7 @@ export default function Atlas() {
       setHandTermSlug(null);
       const detail = p.get("detail");
       const staticLoc = resolveStaticAtlasLocation(region, p.get("view"), detail);
-      if ((staticLoc && staticAreas.has(staticLoc.area)) || !isCatalogConfigured()) {
+      if ((!catalog && staticLoc && staticAreas.has(staticLoc.area)) || !isCatalogConfigured()) {
         if (staticLoc) {
           setLocation(staticLoc);
         } else {
@@ -402,7 +403,7 @@ export default function Atlas() {
       p.set("zoom", "1");
       p.set("detail", next.detailView);
     }
-    if (next.catalog && !next.region) p.set("catalogo", "1");
+    if (next.catalog) p.set("catalogo", "1");
     if (next.area === 'hands' && termSlug && getHandTerm(termSlug)) p.set('term', termSlug);
     window.history.pushState(null, "", window.location.pathname + "?" + p);
   };
@@ -413,7 +414,7 @@ export default function Atlas() {
     if (!ready) return;
     if (publicRegions || !isCatalogConfigured()) {
       setRegions(location.area === 'hands' ? handAtlasRegions : []);
-      setLinks([]);
+      setRegionLinks(null);
       setError('');
       setLoading(false);
       return;
@@ -422,7 +423,7 @@ export default function Atlas() {
     setLoading(true);
     setError("");
     setRegions([]);
-    setLinks([]);
+    setRegionLinks(null);
     fetchRegions(location.area, c.signal)
       .then((data) => {
         if (!c.signal.aborted) setRegions(location.area === 'hands' && data.length === 0 ? handAtlasRegions : data);
@@ -442,9 +443,21 @@ export default function Atlas() {
   // The existing published catalog keeps precedence when it returns real records.
   const curatedHand = location.area === 'hands' &&
     (!isCatalogConfigured() || regions.some(r => r.id.startsWith('hand-')));
-  const selectedContextSlug = contextSlug || (selected ? regionContextSlug(selected.slug,links) : null);
+  const links = selected && regionLinks?.regionId === selected.id ? regionLinks.items : [];
+  const selectedContextSlug = contextSlug || (selected ? regionContextSlug(selected.slug, links) : null);
+  // Only anatomical/surface links describe the region itself. Related moves and targets stay in the sidebar.
+  const regionTermSlugs = [...new Set(links.flatMap(link =>
+    link.technical_terms?.publication_status === "published" &&
+    ["anatomy", "surface"].includes(link.anatomical_role ?? link.usage_context)
+      ? [link.technical_terms.slug] : []))];
+  let catalogTermSlug: string | null = null;
+  if (selected && regionLinks?.regionId === selected.id) {
+    catalogTermSlug = regionTermSlugs.length <= 1
+      ? (regionTermSlugs[0] ?? selected.slug)
+      : (regionTermSlugs.find(slug => slug === selected.slug) ?? null);
+  }
   useEffect(() => {
-    setLinks([]);
+    setRegionLinks(null);
     setLinkError("");
     setLinksLoading(false);
     if (!selected || curatedHand || publicRegions) return;
@@ -452,7 +465,7 @@ export default function Atlas() {
     setLinksLoading(true);
     fetchRegionTerms(selected.id, c.signal)
       .then((data) => {
-        if (!c.signal.aborted) setLinks(data);
+        if (!c.signal.aborted) setRegionLinks({ regionId: selected.id, items: data });
       })
       .catch(() => {
         if (!c.signal.aborted)
@@ -576,6 +589,7 @@ export default function Atlas() {
               selected={location.region}
               onSelect={chooseRegion}
               renderInspection={renderDetailInspection}
+              catalogTermSlug={catalogTermSlug}
             />
           </>
         ) : location.zoom ? (
@@ -586,6 +600,7 @@ export default function Atlas() {
             selected={location.region}
             onSelect={chooseRegion}
             renderInspection={renderBodyInspection}
+            catalogTermSlug={catalogTermSlug}
           />
         ) : (
           <BodyMap

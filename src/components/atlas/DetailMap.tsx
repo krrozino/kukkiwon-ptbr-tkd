@@ -4,7 +4,7 @@ import type { View } from "./BodyMap";
 import { handOutline, footOutline, fistOutline, surfaces } from "./surfaces";
 import { zonesFor } from "./zones";
 import { zoneCopy } from "./zone-copy";
-import { useTermDetail } from "../TermContext";
+import AtlasCatalogInspection from "./AtlasCatalogInspection";
 import AtlasSourceEvidence from "./AtlasSourceEvidence";
 type Props = {
   area: "hands" | "feet";
@@ -14,6 +14,7 @@ type Props = {
   onSelect: (r: BodyRegion) => void;
   /** An isolated consumer may supply its own inspector without changing geometry/public data. */
   renderInspection?: (region: BodyRegion) => ReactNode;
+  catalogTermSlug?: string | null;
 };
 function anatomyLinesPath(hand: boolean, fist: boolean, view: View): string {
   if (!hand) {
@@ -37,6 +38,7 @@ export default function DetailMap({
   selected,
   onSelect,
   renderInspection,
+  catalogTermSlug,
 }: Props) {
   const hand = area === "hands";
   const inspectorId = useId();
@@ -51,10 +53,6 @@ export default function DetailMap({
   );
   const regionSlugs = new Set(regions.map(r => r.slug));
   const activeSlug = visualSelection || selected;
-  // Keep the panel visible after tapping: mouse hover only changes the preview.
-  const catalogSlug = renderInspection ? null : hover && regionSlugs.has(hover.slug)
-    ? hover.slug : (activeSlug && regionSlugs.has(activeSlug) ? activeSlug : null);
-  const { detail } = useTermDetail(catalogSlug);
   useEffect(() => {
     setVisualSelection(null);
     if (selected) setFist(!!surfaces[selected]?.posture);
@@ -102,9 +100,10 @@ export default function DetailMap({
     if (activeSlug) setHover(null);
     else enter(r);
   };
-  const selectedFoot = !hand && renderInspection ? regions.find(r => r.slug === selected) : undefined;
-  const focused = selectedFoot || hover || visible.find(r => r.slug === activeSlug) || null;
-  const inspectedDetail = focused && detail?.term.slug === focused.slug ? detail : null;
+  const selectedRegion = regions.find(r => r.slug === selected);
+  // Keep the selected ficha and its links stable while visitors scroll from the map to the panel.
+  const pinnedSelection = !visualSelection && (!renderInspection || !hand) ? selectedRegion : undefined;
+  const focused = pinnedSelection || hover || visible.find(r => r.slug === activeSlug) || null;
   const anchor = focused && visible.some(r => r.slug === focused.slug) && surfaces[focused.slug]?.anchor;
   const anchorX = anchor && (view === "back" ? 100 - anchor[0] : anchor[0]);
   const silhouette = hand ? (fist ? fistOutline : handOutline) : footOutline;
@@ -248,15 +247,7 @@ export default function DetailMap({
             data-placement={placement}
           >
             {renderInspection ? renderInspection(focused) : regionSlugs.has(focused.slug) ? (
-              <>
-                <strong>{focused.name_pt}</strong>
-                {inspectedDetail?.term.romanization && <span>{inspectedDetail.term.romanization}</span>}
-                {inspectedDetail?.term.hangul && <span lang="ko">{inspectedDetail.term.hangul}</span>}
-                {inspectedDetail?.term.pronunciation_pt && <span>Pronúncia: {inspectedDetail.term.pronunciation_pt}</span>}
-                <small>{inspectedDetail?.term.definition_pt?.slice(0, 160) || "Consulte os vínculos desta superfície."}</small>
-                <a className="inline-link" href={`/tecnica?slug=${encodeURIComponent(focused.slug)}`}>Abrir ficha técnica →</a>
-                <AtlasSourceEvidence kind="technical" sources={inspectedDetail?.sources} />
-              </>
+              <AtlasCatalogInspection region={focused} termSlug={focused.slug === selected ? catalogTermSlug : focused.slug} />
             ) : (
               <>
                 <strong>{zoneCopy[focused.slug]?.title || "Região anatômica ilustrativa"}</strong>
@@ -288,7 +279,7 @@ export default function DetailMap({
               className={"surface-legend-button" + (activeSlug === r.slug ? " selected" : "")}
               aria-label={focusName(r, index)}
               aria-pressed={activeSlug === r.slug}
-              onMouseEnter={() => enter(r)}
+              onPointerEnter={(e) => { if (e.pointerType === 'mouse') enter(r); }}
               onFocus={() => previewOnFocus(r)}
               onClick={() => chooseSurface(r)}
             >

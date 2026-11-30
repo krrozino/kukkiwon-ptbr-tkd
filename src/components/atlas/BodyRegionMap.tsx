@@ -4,14 +4,15 @@ import type {Area,View} from './BodyMap';
 import BodyIllustration,{BodyAreaFeatureOverlay,bodySilhouettePath,headSilhouetteParts} from './BodyIllustration';
 import {areaViewBoxes,zonesFor,type AtlasZone} from './zones';
 import {zoneCopy} from './zone-copy';
-import {useTermDetail} from '../TermContext';
+import AtlasCatalogInspection from './AtlasCatalogInspection';
 import AtlasSourceEvidence from './AtlasSourceEvidence';
 
 type Props={
   area:Area;view:View;regions:BodyRegion[];selected:string|null;onSelect:(r:BodyRegion)=>void;
   renderInspection?:(region:BodyRegion)=>ReactNode;
+  catalogTermSlug?: string | null;
 };
-export default function BodyRegionMap({area,view,regions,selected,onSelect,renderInspection}:Props){
+export default function BodyRegionMap({area,view,regions,selected,onSelect,renderInspection,catalogTermSlug}:Props){
   const zones=zonesFor(area,view),baseId=useId().replace(/:/g,''),clip=baseId+'-body',frameClip=baseId+'-frame';
   const inspectorId=clip+'-inspector';
   const [visual,setVisual]=useState<string|null>(null),[hover,setHover]=useState<string|null>(null);
@@ -19,13 +20,10 @@ export default function BodyRegionMap({area,view,regions,selected,onSelect,rende
   const regionSlug=(zone:AtlasZone)=>zone.regionSlug??(renderInspection?zone.id:undefined);
   const regionForZone=(zone:AtlasZone)=>regions.find(region=>region.slug===regionSlug(zone));
   const active=visual||zones.find(z=>regionSlug(z)===selected)?.id||null;
-  const focused=zones.find(z=>z.id===((renderInspection&&active)||hover||active));
-  const lastSelection=renderInspection&&selected?regions.find(region=>region.slug===selected):undefined;
+  const lastSelection=(renderInspection||!visual)?regions.find(region=>region.slug===selected):undefined;
+  const focused=zones.find(z=>z.id===((lastSelection&&active)||hover||active));
   const record=lastSelection??(focused&&regionForZone(focused));
   const illustration=focused?zoneCopy[focused.id]:undefined;
-  const {detail}=useTermDetail(renderInspection?null:record?.slug||null);
-  // A seleção pode mudar antes do efeito da consulta; nunca mostrar fonte de outra ficha.
-  const inspectedDetail=record&&detail?.term.slug===record.slug?detail:null;
   useEffect(()=>{setVisual(null);setHover(null);},[area,view,selected]);
   useEffect(()=>{
     const update=()=>setSide((canvas.current?.clientWidth||0)>=720&&innerWidth>=1080);
@@ -72,13 +70,7 @@ export default function BodyRegionMap({area,view,regions,selected,onSelect,rende
     </svg>
     <section id={inspectorId} className="surface-inspector" aria-label="Detalhes da região selecionada">
       {focused||lastSelection?<div className={'surface-tooltip'+(record?'':' surface-tooltip-compact')} key={lastSelection?.id??focused?.id}>
-        {renderInspection&&record?renderInspection(record):record?<><strong>{record.name_pt}</strong>{inspectedDetail?.term.romanization && <span>{inspectedDetail.term.romanization}</span>}
-          {inspectedDetail?.term.hangul && <span lang="ko">{inspectedDetail.term.hangul}</span>}
-          {inspectedDetail?.term.pronunciation_pt && <span>Pronúncia: {inspectedDetail.term.pronunciation_pt}</span>}
-          <small>{inspectedDetail?.term.definition_pt?.slice(0,160)||'Consulte as referências desta região.'}</small>
-          <a className="inline-link" href={'/tecnica?slug='+encodeURIComponent(record.slug)}>Abrir ficha técnica →</a>
-          <AtlasSourceEvidence kind="technical" sources={inspectedDetail?.sources}/>
-        </>:<><strong>{illustration?.title||'Região anatômica ilustrativa'}</strong><span>{illustration?.description||'Região selecionada na ilustração.'}</span><small>Descrição anatômica para estudo.</small><AtlasSourceEvidence kind="illustrative"/></>}
+        {renderInspection&&record?renderInspection(record):record?<AtlasCatalogInspection region={record} termSlug={record.slug===selected?catalogTermSlug:record.slug}/>:<><strong>{illustration?.title||'Região anatômica ilustrativa'}</strong><span>{illustration?.description||'Região selecionada na ilustração.'}</span><small>Descrição anatômica para estudo.</small><AtlasSourceEvidence kind="illustrative"/></>}
       </div>:<div className="surface-placeholder" aria-hidden="true"><span className="surface-placeholder-icon">◎</span><strong>Explore as áreas coloridas</strong><small>Selecione uma zona no desenho ou na legenda.</small></div>}
     </section>
     <nav className="surface-legend" aria-label="Selecionar zona ilustrada">
@@ -86,7 +78,7 @@ export default function BodyRegionMap({area,view,regions,selected,onSelect,rende
       <div className="surface-legend-items">{zones.map(z=><button key={z.id} data-legend-zone={z.id}
         className={'surface-legend-button'+(active===z.id?' selected':'')} aria-label={label(z)} aria-pressed={active===z.id}
         aria-controls={inspectorId}
-        onFocus={()=>{if(!active)setHover(z.id);else setHover(null);}} onMouseEnter={()=>setHover(z.id)} onClick={()=>choose(z)}>
+        onFocus={()=>{if(!active)setHover(z.id);else setHover(null);}} onPointerEnter={e=>{if(e.pointerType==='mouse')setHover(z.id);}} onClick={()=>choose(z)}>
         <span className="surface-swatch" aria-hidden="true" style={{backgroundColor:z.color}}/><span>{label(z)}</span>
       </button>)}</div>
     </nav>
