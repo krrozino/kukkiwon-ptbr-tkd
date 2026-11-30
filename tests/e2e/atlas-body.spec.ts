@@ -42,7 +42,7 @@ for(const [area,count] of [['head',5],['torso',5],['arms',6],['legs',5]] as cons
     await expect(cuts.first()).toBeVisible();
     expect(await cuts.count()).toBeGreaterThanOrEqual(count);
     const target=cuts.first();await target.scrollIntoViewIfNeeded();
-    const before=await page.evaluate(()=>({scrollY,height:document.documentElement.scrollHeight}));
+    const before=await target.evaluate(zone=>({scrollY,top:zone.getBoundingClientRect().top+scrollY}));
     const point=await target.evaluate(g=>new DOMPoint(Number(g.getAttribute('data-anchor-x')),Number(g.getAttribute('data-anchor-y'))).matrixTransform((g as SVGGraphicsElement).getScreenCTM()!).toJSON());
     if(isMobile)await page.touchscreen.tap(point.x,point.y);else await page.mouse.click(point.x,point.y);
     await expect(target).toHaveAttribute('aria-pressed','true');
@@ -50,9 +50,9 @@ for(const [area,count] of [['head',5],['torso',5],['arms',6],['legs',5]] as cons
     await expect(inspector).toContainText(({head:'Face',torso:'Ombros',arms:'Braço',legs:'Quadril'} as const)[area]);
     const id=await target.getAttribute('data-region');
     await expect(page.locator('[data-legend-zone="'+id+'"]')).toHaveAttribute('aria-pressed','true');
-    const after=await page.evaluate(()=>({scrollY,height:document.documentElement.scrollHeight}));
+    const after=await target.evaluate(zone=>({scrollY,top:zone.getBoundingClientRect().top+scrollY}));
     expect(Math.abs(after.scrollY-before.scrollY)).toBeLessThan(8);
-    if(area!=='head')expect(after.height).toBe(before.height);
+    expect(Math.abs(after.top-before.top)).toBeLessThan(1);
     await page.getByRole('button',{name:'Vista posterior',exact:true}).click();
     await expect(cuts.first()).toBeVisible();
     if(area==='head')await expect(page.locator('[data-region="head-occiput"]')).toBeVisible();

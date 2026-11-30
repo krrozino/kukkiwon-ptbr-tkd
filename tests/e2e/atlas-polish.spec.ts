@@ -114,14 +114,14 @@ test("primeiro toque no pé seleciona a zona e não desloca a página",async({pa
   await expect(target).toBeVisible();
   // Deslocamentos necessários para trazer o alvo à vista não são causados pelo toque.
   await target.scrollIntoViewIfNeeded();
-  const before=await page.evaluate(()=>({scrollY, pageHeight:document.documentElement.scrollHeight}));
+  const before=await target.evaluate(zone=>({scrollY,top:zone.getBoundingClientRect().top+scrollY}));
   if(isMobile) await target.tap();
   else await target.click();
   await expect(target).toHaveAttribute("aria-pressed","true");
   await expect(page.getByRole("region", { name: "Detalhes da região selecionada" })).toContainText("Parte dianteira da planta");
-  const after=await page.evaluate(()=>({scrollY,pageHeight:document.documentElement.scrollHeight}));
+  const after=await target.evaluate(zone=>({scrollY,top:zone.getBoundingClientRect().top+scrollY}));
   expect(Math.abs(after.scrollY-before.scrollY)).toBeLessThan(8);
-  expect(Math.abs(after.pageHeight-before.pageHeight)).toBeLessThan(8);
+  expect(Math.abs(after.top-before.top)).toBeLessThan(1);
   await expect(page.locator('[data-legend-zone="apchuk"]')).toHaveAttribute("aria-pressed","true");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
@@ -137,11 +137,12 @@ test("legenda anatômica navega pelos recortes e mostra nomes com fonte",async({
   await expect(buttons.nth(1)).toHaveAttribute("aria-pressed","true");
   await expect(page.locator('[data-hand-region="batangson"]')).toContainText("Batangson");
   await expect(page.locator('[data-hand-region="batangson"] [lang="ko"]')).toContainText("바탕손");
-  const inspector=page.locator(".surface-inspector");
-  const before=await inspector.boundingBox();
+  const drawing=page.locator(".surface-canvas .detail-svg");
+  const before=await drawing.evaluate(svg=>svg.getBoundingClientRect().top+scrollY);
   await buttons.nth(2).click();
-  const after=await inspector.boundingBox();
-  expect(Math.abs((before?.height||0)-(after?.height||0))).toBeLessThan(1);
+  await expect(buttons.nth(2)).toHaveAttribute("aria-pressed","true");
+  const after=await drawing.evaluate(svg=>svg.getBoundingClientRect().top+scrollY);
+  expect(Math.abs(before-after)).toBeLessThan(1);
   await page.getByRole("button",{name:"Dorso",exact:true}).click();
   await expect(buttons).toHaveCount(11);
   await page.getByRole("button",{name:"Punho",exact:true}).click();

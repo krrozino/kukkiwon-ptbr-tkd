@@ -279,8 +279,6 @@ export default function DetailMap({
               className={"surface-legend-button" + (activeSlug === r.slug ? " selected" : "")}
               aria-label={focusName(r, index)}
               aria-pressed={activeSlug === r.slug}
-              onPointerEnter={(e) => { if (e.pointerType === 'mouse') enter(r); }}
-              onFocus={() => previewOnFocus(r)}
               onClick={() => chooseSurface(r)}
             >
               <span aria-hidden="true" className="surface-swatch" style={{ backgroundColor: surfaces[r.slug].color }} />

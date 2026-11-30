@@ -78,7 +78,7 @@ export default function BodyRegionMap({area,view,regions,selected,onSelect,rende
       <div className="surface-legend-items">{zones.map(z=><button key={z.id} data-legend-zone={z.id}
         className={'surface-legend-button'+(active===z.id?' selected':'')} aria-label={label(z)} aria-pressed={active===z.id}
         aria-controls={inspectorId}
-        onFocus={()=>{if(!active)setHover(z.id);else setHover(null);}} onPointerEnter={e=>{if(e.pointerType==='mouse')setHover(z.id);}} onClick={()=>choose(z)}>
+        onClick={()=>choose(z)}>
         <span className="surface-swatch" aria-hidden="true" style={{backgroundColor:z.color}}/><span>{label(z)}</span>
       </button>)}</div>
     </nav>
