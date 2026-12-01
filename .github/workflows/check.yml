@@ -11,8 +11,10 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
@@ -22,7 +24,22 @@ jobs:
       - run: npm run research:audit
       - run: npm run atlas:hand:check
       - run: npm run check
-      - run: npm test
+      - run: npm run test:coverage
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cobertura-unitaria
+          path: |
+            coverage/lcov.info
+            coverage/coverage-summary.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Importar LCOV no SonarQube Cloud
+        if: vars.SONAR_CI_ANALYSIS == 'true'
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: -Dsonar.qualitygate.wait=true
       - run: npm run build
       - run: npm run preview:prepare
       - run: npx playwright install --with-deps chromium
@@ -35,7 +52,7 @@ jobs:
         if: failure()
         run: |
           find test-results -name error-context.md -print -exec sed -n '1,100p' {} \; || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: test-results

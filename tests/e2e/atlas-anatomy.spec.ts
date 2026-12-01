@@ -62,7 +62,14 @@ for(const area of ['hands','feet']) {
     const back=await position();
     expect(back.edge).toBeGreaterThan(back.center);
     const slug=area==='hands'?'sonnal':'balnal';
-    await page.locator('[data-legend-zone="'+slug+'"]').click();
+    const legendButton=page.locator('[data-legend-zone="'+slug+'"]');
+    await legendButton.scrollIntoViewIfNeeded();
+    const buttonTop=await legendButton.evaluate(button=>button.getBoundingClientRect().top+scrollY);
+    await legendButton.hover();
+    await legendButton.focus();
+    const hoveredTop=await legendButton.evaluate(button=>button.getBoundingClientRect().top+scrollY);
+    expect(Math.abs(buttonTop-hoveredTop)).toBeLessThan(1);
+    await legendButton.click();
     await expect(page.locator('.detail-svg [data-region="'+slug+'"]')).toHaveAttribute('aria-pressed','true');
     if(area==='hands') await expect(page.locator('[data-hand-region="sonnal"]')).toContainText('Sonnal');
     else await expect(page.getByRole('region', { name: 'Detalhes da região selecionada' })).toContainText('Borda externa do pé');
@@ -101,13 +108,13 @@ test('primeiro toque e legenda continuam estáveis nas duas vistas do pé',async
     await page.getByRole('button',{name:view,exact:true}).click();
     const target=page.locator('.detail-svg [data-region="'+slug+'"]');
     await target.scrollIntoViewIfNeeded();
-    const before=await page.evaluate(()=>({scrollY,height:document.documentElement.scrollHeight}));
+    const before=await target.evaluate(zone=>({scrollY,top:zone.getBoundingClientRect().top+scrollY}));
     if(isMobile)await target.locator('path').tap();else await target.locator('path').click();
     await expect(target).toHaveAttribute('aria-pressed','true');
     await expect(page.getByRole('region', { name: 'Detalhes da região selecionada' })).toContainText(view==='Planta'?'Planta do pé':'Dorso do pé');
-    const after=await page.evaluate(()=>({scrollY,height:document.documentElement.scrollHeight}));
+    const after=await target.evaluate(zone=>({scrollY,top:zone.getBoundingClientRect().top+scrollY}));
     expect(Math.abs(after.scrollY-before.scrollY)).toBeLessThan(8);
-    expect(Math.abs(after.height-before.height)).toBeLessThan(1);
+    expect(Math.abs(after.top-before.top)).toBeLessThan(1);
     await expect(page.locator('[data-legend-zone="'+slug+'"]')).toHaveAttribute('aria-pressed','true');
   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

@@ -18,6 +18,13 @@ export type PalgwaeEntry = {
   }[];
 };
 
+export const palgwaeHistoryReference: LibraryReference = {
+  institution: 'Udo Moenig, Cho Sungkyun e Kwak Taek-Yong · Korea Journal',
+  title: 'Evidence of Taekwondo’s Roots in Karate: An Analysis of the Technical Content of Early Taekwondo Literature',
+  edition: 'Vol. 54, n. 2, 2014', url: 'https://doi.org/10.25024/kj.2014.54.2.150',
+  locator: 'pp. 168–169, figura 3 e nota sobre a continuidade de repertórios escolares', checkedOn: '2026-11-29',
+};
+
 const kukkiwonHistoryRef: LibraryReference = {
   institution: 'Kukkiwon',
   title: 'History of Taekwondo — Modern Taekwondo History',
@@ -74,6 +81,7 @@ export const palgwaeEntries: readonly PalgwaeEntry[] = [
     ],
     variants: ['Palgwae Poomsae', 'Palgwe', 'Pal Gwae', 'Formas históricas pré-Taegeuk'],
     references: [
+      { field: 'historical', reference: palgwaeHistoryReference },
       { field: 'historical', reference: kukkiwonHistoryRef },
       { field: 'context', reference: kukkiwonPoomsaeBoardRef },
       { field: 'terminology', reference: kukkiwonCurriculumRef },
@@ -90,7 +98,7 @@ export const palgwaeEntries: readonly PalgwaeEntry[] = [
       relatedTaegeukSlug: `taegeuk-${n}-jang`,
       relatedTaegeukLabel: `Taegeuk ${n} Jang`,
       summary: `Palgwae ${n} Jang pertence à coleção histórica de oito formas desenvolvida na fase associativa anterior à consolidação atual dos oito Taegeuk pela Kukkiwon. Em escolas que preservam a série Palgwae, esta forma é estudada de acordo com a linhagem técnica do mestre e vinculada à graduação definida pelo dojang.`,
-      historicalContext: `O portal institucional atual da Kukkiwon (Board 55) lista Taegeuk ${n} Jang na coleção vigente de graduações coloridas e não publica diagrama ou sequência oficial para Palgwae ${n} Jang. Por fidelidade documental, esta ficha registra o contexto histórico e apoia a organização curricular da escola sem atribuir passos padronizados à Kukkiwon.`,
+      historicalContext: `Moenig, Cho e Kwak situam a criação dos Palgwae pela associação coreana em 1967 para exames de faixas coloridas. A nota da figura 3 registra que várias escolas conservaram repertórios diferentes. Para documentar a transmissão de Palgwae ${n} Jang na sua escola, identifique o professor, o currículo e a edição do material local.`,
       studyPoints: [
         `Não confundir a abertura, o ritmo e as direções de Palgwae ${n} Jang com a sequência de Taegeuk ${n} Jang.`,
         'Registrar no caderno de Meu Estudo as observações de base, altura de defesa e kihap transmitidas pelo seu professor.',
@@ -103,7 +111,7 @@ export const palgwaeEntries: readonly PalgwaeEntry[] = [
         `Pal Gwae ${n}`,
       ],
       references: [
-        { field: 'historical', reference: kukkiwonHistoryRef },
+        { field: 'historical', reference: palgwaeHistoryReference },
         { field: 'context', reference: kukkiwonPoomsaeBoardRef },
       ],
     };

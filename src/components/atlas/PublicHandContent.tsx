@@ -3,6 +3,7 @@ import { getHandRegion, getHandRegionForTerm, getHandTerm, getHandTermForRegion,
   handRegionDescription, handTerms, searchHandTerms, type HandTerm } from '../../lib/public-hand';
 import { zoneCopy } from './zone-copy';
 import { libraryItemHref } from '../../lib/library';
+import { safeReferenceUrl } from '../../lib/published-knowledge';
 
 function ReferenceLink({ reference }: { reference: { institution: string; title: string; edition: string; locator: string; url: string } }) {
   if (!/^https:\/\/[^\s/@]+/i.test(reference.url)) return null;
@@ -13,10 +14,13 @@ function ReferenceLink({ reference }: { reference: { institution: string; title:
 }
 
 export function PublicHandTerm({ term, compact = false }: { term: HandTerm; compact?: boolean }) {
+  const hangulReference = term.evidence.find(row => row.field === 'hangul' &&
+    row.reference?.locator.trim() && safeReferenceUrl(row.reference.url))?.reference;
   return <div className={'hand-term-card' + (compact ? ' hand-term-card-compact' : '')}>
     <strong>{term.name}</strong>
     {term.romanization && <span className="hand-term-romanization">{term.romanization}</span>}
     {term.hangul && <span lang="ko" className="hand-term-hangul">{term.hangul}</span>}
+    {term.hangul && hangulReference && <small>Fonte do Hangul: <ReferenceLink reference={hangulReference} /></small>}
     {term.pronunciation && <p><span className="hand-label">Pronúncia aproximada:</span> {term.pronunciation}</p>}
     {term.description && <p>{term.description}</p>}
     {!compact && <>

@@ -100,6 +100,9 @@ describe("currículo e mídia", () => {
     expect(formatRequirementSequence(c.grades[1].requirements[0])).toBe("Sebon Kyorugi · 1 a 10");
     expect(formatRequirementSequence({ sequenceType: "anjoa", sequenceStart: 3, sequenceEnd: 3 })).toBe("Anjoa Kyorugi · nº 3");
 
+    const invalidSource = structuredClone(c);
+    invalidSource.grades[0].requirements[0].referenceUrl = 'http://example.org/escola';
+    expect(() => parseCurriculum(invalidSource)).toThrow(/HTTPS/);
     for (const kind of requirementKinds) {
       expect(() =>
         parseCurriculum({

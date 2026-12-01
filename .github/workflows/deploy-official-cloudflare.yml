@@ -10,7 +10,6 @@ on:
       versao:
         description: "Tag da release (deve coincidir com package.json)"
         required: true
-        default: "v0.1.0"
         type: string
       criar_release:
         description: "Registrar GitHub Release após deploy e teste HTTP"
@@ -40,8 +39,8 @@ jobs:
       url: https://kukkiwon-ptbr-tkd.kukkiwon-ptbr-tkd.workers.dev/
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
       - name: Exigir CI verde de push na main para este commit
@@ -164,7 +163,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Criar tag e release sem executar deploy novamente
         env:
           GH_TOKEN: ${{ github.token }}

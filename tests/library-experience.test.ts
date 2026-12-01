@@ -100,10 +100,10 @@ describe('biblioteca reutiliza a identidade do Atlas e integra Poomsae com fonte
   });
 
   it('organiza Iron em três níveis progressivos e Kibon Dongjak em famílias com Hangul verificado', () => {
-    expect(searchLibrary('', 'iron')).toHaveLength(49);
-    expect(searchLibrary('', 'iron', false, 'Iron · Básico')).toHaveLength(16);
-    expect(searchLibrary('', 'iron', false, 'Iron · Intermediário')).toHaveLength(19);
-    expect(searchLibrary('', 'iron', false, 'Iron · Avançado')).toHaveLength(14);
+    expect(searchLibrary('', 'iron')).toHaveLength(61);
+    expect(searchLibrary('', 'iron', false, 'Iron · Básico')).toHaveLength(20);
+    expect(searchLibrary('', 'iron', false, 'Iron · Intermediário')).toHaveLength(25);
+    expect(searchLibrary('', 'iron', false, 'Iron · Avançado')).toHaveLength(16);
 
     const kibon = searchLibrary('', 'kibon-dongjak');
     expect(kibon).toHaveLength(40);
@@ -116,7 +116,7 @@ describe('biblioteca reutiliza a identidade do Atlas e integra Poomsae com fonte
     for (const cat of libraryCategories) {
       expect(searchLibrary('', cat.id).length, cat.id).toBeGreaterThan(0);
     }
-    expect(libraryItems).toHaveLength(175);
+    expect(libraryItems).toHaveLength(187);
     expect(searchLibrary('', 'balkisul', false, 'Superfícies do pé')).toHaveLength(8);
     expect(searchLibrary('', 'balkisul', false, 'Família de chutes (Chagi)')).toHaveLength(18);
     expect(searchLibrary('', 'balkisul', true)).toHaveLength(8);
@@ -153,7 +153,7 @@ it('vincula as questões do Iron a opções distintas, uma ficha e um localizado
     expect(question.reference.locator, question.id).toBeTruthy();
     expect(entry?.topic, question.id).toBe(question.topic);
   }
-  expect(ids.size).toBe(60);
+  expect(ids.size).toBe(100);
 });
 
 

@@ -700,5 +700,525 @@
     ],
     "correctIndex": 0,
     "explanation": "A coleção diferencia o volume de formas dos de competição e demonstração."
+  },
+  {
+    "id": "q-decisao-1994",
+    "relatedSlug": "iron-decisoes-programa-olimpico",
+    "sourceIndex": 0,
+    "question": "Que acontecimento ocorreu em Paris em 1994?",
+    "options": [
+      "Inclusão provisória do Taekwondo no programa de Sydney",
+      "Estreia olímpica valendo medalhas",
+      "Confirmação em Lausanne"
+    ],
+    "correctIndex": 0,
+    "explanation": "A sessão de 1994 tratou do programa de uma edição futura."
+  },
+  {
+    "id": "q-lausanne",
+    "relatedSlug": "iron-decisoes-programa-olimpico",
+    "sourceIndex": 1,
+    "question": "Ao lado de Lausanne, em dezembro de 2000, qual órgão cabe na linha do tempo?",
+    "options": [
+      "Comissão técnica do dojang",
+      "Comissão executiva do COI",
+      "Comitê Paralímpico Internacional"
+    ],
+    "correctIndex": 1,
+    "explanation": "A confirmação consta da reunião da comissão executiva do COI."
+  },
+  {
+    "id": "q-sede-decisao",
+    "relatedSlug": "iron-decisoes-programa-olimpico",
+    "sourceIndex": 0,
+    "question": "Por que Paris e Sydney aparecem no mesmo registro de 1994?",
+    "options": [
+      "Dividiram as provas daquela edição",
+      "Receberam a mesma edição em anos diferentes",
+      "Uma sediou a decisão e a outra sediaria os Jogos"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lugar da reunião e sede dos Jogos ocupam campos distintos."
+  },
+  {
+    "id": "q-provas-sydney",
+    "relatedSlug": "iron-provas-olimpicas",
+    "sourceIndex": 0,
+    "question": "Quantas provas olímpicas de Taekwondo resultam da soma dos dois blocos de Sydney 2000?",
+    "options": [
+      "Oito",
+      "Quatro",
+      "Dezesseis"
+    ],
+    "correctIndex": 0,
+    "explanation": "Foram quatro provas masculinas e quatro femininas."
+  },
+  {
+    "id": "q-coluna-total",
+    "relatedSlug": "iron-provas-olimpicas",
+    "sourceIndex": 1,
+    "question": "Na tabela do COI, o que conta a coluna Total ao fim de uma linha de categoria?",
+    "options": [
+      "Todos os atletas inscritos na categoria",
+      "As aparições da prova no programa",
+      "A soma das medalhas brasileiras"
+    ],
+    "correctIndex": 1,
+    "explanation": "A unidade da coluna é a presença da prova nas edições relacionadas."
+  },
+  {
+    "id": "q-previsao-2020",
+    "relatedSlug": "iron-provas-olimpicas",
+    "sourceIndex": 1,
+    "question": "Uma ficha de 2017 inclui uma coluna para 2020. O que essa coluna sustenta?",
+    "options": [
+      "O nome dos medalhistas de 2020",
+      "O total final de participantes",
+      "O programa previsto na época da publicação"
+    ],
+    "correctIndex": 2,
+    "explanation": "A data da ficha antecede o resultado dos Jogos."
+  },
+  {
+    "id": "q-estreia-para",
+    "relatedSlug": "iron-estreia-paralimpica",
+    "sourceIndex": 1,
+    "question": "Em qual edição o parataekwondo fez sua estreia paralímpica?",
+    "options": [
+      "Tóquio 2020",
+      "Sydney 2000",
+      "Paris 2024"
+    ],
+    "correctIndex": 0,
+    "explanation": "O IPC identifica Tóquio como a primeira edição paralímpica da modalidade."
+  },
+  {
+    "id": "q-gjessing",
+    "relatedSlug": "iron-estreia-paralimpica",
+    "sourceIndex": 1,
+    "question": "Em qual prova o IPC situa o ouro de Lisa Gjessing na estreia paralímpica?",
+    "options": [
+      "K44 feminina até 65 kg em Paris",
+      "K44 feminina até 58 kg",
+      "Prova olímpica até 49 kg"
+    ],
+    "correctIndex": 1,
+    "explanation": "A retrospectiva situa a atleta dinamarquesa na categoria até 58 kg em Tóquio."
+  },
+  {
+    "id": "q-duas-estreias",
+    "relatedSlug": "iron-estreia-paralimpica",
+    "sourceIndex": 0,
+    "question": "Um trabalho escolar cita Sydney 2000 e Tóquio 2020 como estreias. Que informação deve acompanhar os anos?",
+    "options": [
+      "A cor da faixa do professor",
+      "O número do quadro de um Poomsae",
+      "Se os Jogos são Olímpicos ou Paralímpicos"
+    ],
+    "correctIndex": 2,
+    "explanation": "Os anos pertencem a programas esportivos diferentes."
+  },
+  {
+    "id": "q-classe-paris",
+    "relatedSlug": "iron-classe-k44",
+    "sourceIndex": 0,
+    "question": "Qual parte da identificação de uma prova de Paris 2024 indica a classe esportiva?",
+    "options": [
+      "K44",
+      "−57 kg",
+      "Paris 2024"
+    ],
+    "correctIndex": 0,
+    "explanation": "K44 é a classe. O peso e a edição têm campos próprios."
+  },
+  {
+    "id": "q-chave-paris",
+    "relatedSlug": "iron-classe-k44",
+    "sourceIndex": 1,
+    "question": "Qual registro identifica uma única prova no arquivo do parataekwondo?",
+    "options": [
+      "Paris 2024, K44",
+      "Paris 2024, feminina, K44, até 65 kg",
+      "Parataekwondo feminino"
+    ],
+    "correctIndex": 1,
+    "explanation": "Divisão, peso, classe e edição distinguem a prova."
+  },
+  {
+    "id": "q-categorias-k44",
+    "relatedSlug": "iron-classe-k44",
+    "sourceIndex": 0,
+    "question": "Por que duas atletas da classe K44 podem aparecer em provas diferentes da mesma edição?",
+    "options": [
+      "A classe determina o país de inscrição",
+      "Cada atleta recebe um nome próprio de classe",
+      "As provas também separam categorias de peso"
+    ],
+    "correctIndex": 2,
+    "explanation": "O programa de Paris combina classe e peso."
+  },
+  {
+    "id": "q-participantes-paris",
+    "relatedSlug": "iron-resultados-paris-2024",
+    "sourceIndex": 0,
+    "question": "Qual foi a participação registrada no arquivo final de Paris?",
+    "options": [
+      "121 atletas de 54 países",
+      "54 atletas em 121 provas",
+      "Dez atletas de 54 países"
+    ],
+    "correctIndex": 0,
+    "explanation": "Os números do resumo se referem a participantes e a países, respectivamente."
+  },
+  {
+    "id": "q-programa-resultados",
+    "relatedSlug": "iron-resultados-paris-2024",
+    "sourceIndex": 1,
+    "question": "Qual fonte responde melhor a quantos atletas efetivamente competiram?",
+    "options": [
+      "A previsão de participação publicada antes do torneio",
+      "O arquivo de resultados após os Jogos",
+      "O programa olímpico de 2017"
+    ],
+    "correctIndex": 1,
+    "explanation": "O balanço final descreve a participação registrada."
+  },
+  {
+    "id": "q-periodo-evento",
+    "relatedSlug": "iron-resultados-paris-2024",
+    "sourceIndex": 0,
+    "question": "Qual intervalo corresponde ao torneio de parataekwondo de Paris 2024?",
+    "options": [
+      "Toda a duração dos Jogos",
+      "Somente o dia da cerimônia de abertura",
+      "29 a 31 de agosto"
+    ],
+    "correctIndex": 2,
+    "explanation": "O arquivo do esporte delimita os três dias de competição."
+  },
+  {
+    "id": "q-medalhas-br",
+    "relatedSlug": "iron-quadro-de-medalhas",
+    "sourceIndex": 0,
+    "question": "No parataekwondo de Paris, qual combinação aparece na linha BRA?",
+    "options": [
+      "Um ouro e um bronze",
+      "Um ouro e uma prata",
+      "Dois bronzes"
+    ],
+    "correctIndex": 0,
+    "explanation": "O quadro do IPC registra 1 ouro, 0 pratas e 1 bronze."
+  },
+  {
+    "id": "q-localizar-podio",
+    "relatedSlug": "iron-quadro-de-medalhas",
+    "sourceIndex": 1,
+    "question": "Onde confirmar quem recebeu uma medalha em uma prova específica?",
+    "options": [
+      "Somente no total da delegação",
+      "Em Events and Medallists, na linha da categoria",
+      "Na previsão do número de atletas"
+    ],
+    "correctIndex": 1,
+    "explanation": "A tabela por prova identifica as pessoas que compõem o pódio."
+  },
+  {
+    "id": "q-ana-moura",
+    "relatedSlug": "iron-brasil-paris-2024",
+    "sourceIndex": 0,
+    "question": "Qual resultado o IPC registra para Ana Carolina Silva de Moura em Paris?",
+    "options": [
+      "Bronze na K44 feminina até 57 kg",
+      "Ouro na estreia de Sydney 2000",
+      "Ouro na K44 feminina até 65 kg"
+    ],
+    "correctIndex": 2,
+    "explanation": "A linha feminina até 65 kg registra a atleta em primeiro lugar."
+  },
+  {
+    "id": "q-silvana",
+    "relatedSlug": "iron-brasil-paris-2024",
+    "sourceIndex": 1,
+    "question": "Em qual categoria se encontra o bronze de Silvana Mayara Cardoso Fernandes em Paris?",
+    "options": [
+      "K44 feminina até 57 kg",
+      "K44 feminina até 65 kg",
+      "K44 masculina até 58 kg"
+    ],
+    "correctIndex": 0,
+    "explanation": "O IPC inclui Silvana entre as medalhistas da prova até 57 kg."
+  },
+  {
+    "id": "q-codigo-autoria",
+    "relatedSlug": "iron-codigo-antidopagem",
+    "sourceIndex": 0,
+    "question": "Quem mantém o Código Mundial Antidopagem?",
+    "options": [
+      "Justiça Desportiva Antidopagem brasileira",
+      "Agência Mundial Antidopagem",
+      "Comissão organizadora de cada torneio"
+    ],
+    "correctIndex": 1,
+    "explanation": "A AMA, também conhecida pela sigla WADA, mantém o Código Mundial."
+  },
+  {
+    "id": "q-julgamento-br",
+    "relatedSlug": "iron-codigo-antidopagem",
+    "sourceIndex": 1,
+    "question": "Na descrição brasileira, qual instituição exerce a competência de julgamento das violações?",
+    "options": [
+      "Escola onde o atleta treina",
+      "Laboratório responsável pela análise",
+      "Justiça Desportiva Antidopagem"
+    ],
+    "correctIndex": 2,
+    "explanation": "A ABCD implementa políticas nacionais e a JAD exerce a competência de julgamento."
+  },
+  {
+    "id": "q-padroes",
+    "relatedSlug": "iron-codigo-antidopagem",
+    "sourceIndex": 0,
+    "question": "Que documento complementa o Código em assuntos como educação e proteção de dados?",
+    "options": [
+      "O padrão internacional correspondente",
+      "A ficha individual de inscrição",
+      "O manual de graduação da escola"
+    ],
+    "correctIndex": 0,
+    "explanation": "Os padrões internacionais detalham áreas específicas da aplicação do Código."
+  },
+  {
+    "id": "q-interprete",
+    "relatedSlug": "iron-direitos-do-atleta",
+    "sourceIndex": 0,
+    "question": "Que apoio o atleta pode solicitar se precisar compreender a comunicação durante a coleta?",
+    "options": [
+      "Uma dispensa automática da coleta",
+      "Um intérprete",
+      "A transferência da coleta para o treinador"
+    ],
+    "correctIndex": 1,
+    "explanation": "O quadro da ABCD prevê representante e, quando necessário, intérprete."
+  },
+  {
+    "id": "q-identificacao",
+    "relatedSlug": "iron-direitos-do-atleta",
+    "sourceIndex": 1,
+    "question": "Qual dever consta no quadro da ABCD durante a coleta?",
+    "options": [
+      "Publicar o resultado em rede social",
+      "Entregar o documento de identidade de um colega",
+      "Apresentar identificação com foto"
+    ],
+    "correctIndex": 2,
+    "explanation": "A identificação se refere ao atleta que participa do procedimento."
+  },
+  {
+    "id": "q-adaptacao",
+    "relatedSlug": "iron-direitos-do-atleta",
+    "sourceIndex": 0,
+    "question": "Que solicitação a ABCD prevê para atletas menores de idade ou com deficiência?",
+    "options": [
+      "Adaptações no procedimento",
+      "Substituição do atleta por um adulto",
+      "Dispensa permanente de identificação"
+    ],
+    "correctIndex": 0,
+    "explanation": "A orientação inclui a possibilidade de solicitar adaptações."
+  },
+  {
+    "id": "q-prazo-coleta",
+    "relatedSlug": "iron-direitos-do-atleta",
+    "sourceIndex": 1,
+    "question": "Quem decide sobre o pedido fundamentado de prazo para se apresentar à estação?",
+    "options": [
+      "O patrocinador do atleta",
+      "O oficial de controle de dopagem",
+      "O responsável pela tabela de chaves"
+    ],
+    "correctIndex": 1,
+    "explanation": "A decisão do oficial considera o motivo apresentado."
+  },
+  {
+    "id": "q-presenca",
+    "relatedSlug": "iron-responsabilidade-estrita",
+    "sourceIndex": 0,
+    "question": "No exemplo de responsabilidade estrita, qual fato o artigo 2.1 aborda?",
+    "options": [
+      "Inscrição em uma categoria esportiva",
+      "Resultado de um exame de faixa",
+      "Presença de substância proibida, metabólito ou marcador na amostra"
+    ],
+    "correctIndex": 2,
+    "explanation": "O conceito apresentado pela ABCD trata da violação por presença."
+  },
+  {
+    "id": "q-intencao",
+    "relatedSlug": "iron-responsabilidade-estrita",
+    "sourceIndex": 0,
+    "question": "A caracterização da violação por presença descrita pela ABCD exige provar intenção?",
+    "options": [
+      "Não, a intenção não é requisito dessa caracterização",
+      "Sim, por declaração escrita do atleta",
+      "Sim, por declaração do treinador"
+    ],
+    "correctIndex": 0,
+    "explanation": "Essa é a consequência do princípio de responsabilidade estrita para a violação por presença."
+  },
+  {
+    "id": "q-informar-equipe",
+    "relatedSlug": "iron-responsabilidade-estrita",
+    "sourceIndex": 1,
+    "question": "O que a orientação educativa recomenda comunicar à equipe médica?",
+    "options": [
+      "Que a graduação substitui a análise do tratamento",
+      "Que o atleta está sujeito às regras antidopagem",
+      "Que uma prescrição vale como autorização esportiva geral"
+    ],
+    "correctIndex": 1,
+    "explanation": "A informação permite encaminhar dúvidas sobre as regras aplicáveis ao tratamento."
+  },
+  {
+    "id": "q-emissao-aut",
+    "relatedSlug": "iron-uso-terapeutico",
+    "sourceIndex": 0,
+    "question": "Quem emite a autorização de uso terapêutico para fins esportivos?",
+    "options": [
+      "O árbitro da próxima luta",
+      "A secretaria da academia",
+      "A organização antidopagem competente"
+    ],
+    "correctIndex": 2,
+    "explanation": "A decisão da organização é específica para o caso apresentado."
+  },
+  {
+    "id": "q-aut-validade",
+    "relatedSlug": "iron-uso-terapeutico",
+    "sourceIndex": 1,
+    "question": "Após receber uma AUT, quais dados do documento continuam importantes?",
+    "options": [
+      "A validade e as condições aprovadas",
+      "A faixa e a graduação técnica",
+      "A ordem dos inscritos na competição"
+    ],
+    "correctIndex": 0,
+    "explanation": "A autorização vale dentro das condições aprovadas para aquele caso."
+  },
+  {
+    "id": "q-aut-receita",
+    "relatedSlug": "iron-uso-terapeutico",
+    "sourceIndex": 1,
+    "question": "Qual documento expressa a decisão da organização antidopagem para o caso clínico apresentado?",
+    "options": [
+      "Uma receita isolada",
+      "A AUT",
+      "O comprovante de inscrição"
+    ],
+    "correctIndex": 1,
+    "explanation": "Receita e autorização são emitidas para finalidades diferentes."
+  },
+  {
+    "id": "q-palgwae-manual",
+    "relatedSlug": "iron-palgwae-em-documentos",
+    "sourceIndex": 0,
+    "question": "Que material Moenig, Cho e Kwak comparam para reconstruir a história das formas?",
+    "options": [
+      "Apenas o quadro de medalhas de Tóquio",
+      "O catálogo atual de exames de uma única escola",
+      "Manuais antigos de Taekwondo e seu conteúdo técnico"
+    ],
+    "correctIndex": 2,
+    "explanation": "O estudo compara documentos de ensino e situa as formas em uma cronologia."
+  },
+  {
+    "id": "q-palgwae-1967",
+    "relatedSlug": "iron-palgwae-em-documentos",
+    "sourceIndex": 0,
+    "question": "Que ano a cronologia do artigo associa à introdução dos Palgwae pela associação coreana?",
+    "options": [
+      "1967",
+      "1945",
+      "2000"
+    ],
+    "correctIndex": 0,
+    "explanation": "A figura 3 situa os Palgwae em 1967 e acompanha a mudança posterior para os Taegeuk."
+  },
+  {
+    "id": "q-palgwae-escolas",
+    "relatedSlug": "iron-palgwae-em-documentos",
+    "sourceIndex": 1,
+    "question": "Por que uma cronologia geral de formas não basta para datar a mudança numa escola específica?",
+    "options": [
+      "Todas as escolas mudaram de repertório no mesmo dia",
+      "Houve continuidade de repertórios distintos entre escolas",
+      "A figura documenta apenas a ordem de passos"
+    ],
+    "correctIndex": 1,
+    "explanation": "A nota da figura 3 ressalta a coexistência de repertórios."
+  },
+  {
+    "id": "q-palgwae-exame",
+    "relatedSlug": "iron-palgwae-em-documentos",
+    "sourceIndex": 0,
+    "question": "Qual era a função dos Palgwae na reconstrução histórica apresentada no artigo?",
+    "options": [
+      "Definir o quadro paralímpico de medalhas",
+      "Determinar categorias de peso olímpicas",
+      "Organizar requisitos para graduações de faixas coloridas"
+    ],
+    "correctIndex": 2,
+    "explanation": "Os autores situam essas formas no contexto associativo dos exames de faixa."
+  },
+  {
+    "id": "q-datas-pesquisa",
+    "relatedSlug": "iron-resultados-paris-2024",
+    "sourceIndex": 0,
+    "question": "Um resumo registra dez provas e 54 países. Como evitar somar números de naturezas diferentes?",
+    "options": [
+      "Registrar as unidades ao lado de cada valor",
+      "Converter países em provas",
+      "Usar ambos como contagens de atletas"
+    ],
+    "correctIndex": 0,
+    "explanation": "O arquivo do IPC tem campos próprios para eventos, países e participantes."
+  },
+  {
+    "id": "q-arquivo-genero",
+    "relatedSlug": "iron-provas-olimpicas",
+    "sourceIndex": 0,
+    "question": "Como conferir se houve equilíbrio no número de provas femininas e masculinas em Sydney?",
+    "options": [
+      "Somar todas as colunas do quadro",
+      "Comparar os dois blocos de provas na coluna da mesma edição",
+      "Comparar o total de competidores de dois países"
+    ],
+    "correctIndex": 1,
+    "explanation": "São quatro provas femininas e quatro masculinas na coluna de Sydney."
+  },
+  {
+    "id": "q-codigo-dados",
+    "relatedSlug": "iron-codigo-antidopagem",
+    "sourceIndex": 0,
+    "question": "Qual destes temas consta entre as áreas dos padrões internacionais descritos pela ABCD?",
+    "options": [
+      "Progressão por faixa",
+      "Sorteio das formas de Poomsae",
+      "Proteção de dados"
+    ],
+    "correctIndex": 2,
+    "explanation": "A página inclui proteção de dados, ao lado de educação, laboratórios e outros temas."
+  },
+  {
+    "id": "q-coleta-duvida",
+    "relatedSlug": "iron-direitos-do-atleta",
+    "sourceIndex": 0,
+    "question": "Durante uma coleta, de que direito o atleta pode fazer uso ao ter dúvida sobre uma etapa?",
+    "options": [
+      "Solicitar informação adicional sobre o procedimento",
+      "Decidir sozinho a hora de terminar a coleta",
+      "Transferir a notificação para o representante"
+    ],
+    "correctIndex": 0,
+    "explanation": "A ABCD prevê expressamente o direito de pedir informação sobre a coleta."
   }
 ]

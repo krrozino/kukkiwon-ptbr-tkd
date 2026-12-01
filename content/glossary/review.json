@@ -1335,6 +1335,258 @@
         "approvedAt": null,
         "notes": "Confirmar uso e pronúncia didática antes de publicar."
       }
+    },
+    {
+      "id": "taebaek",
+      "romanization": "Taebaek",
+      "hangul": "태백",
+      "meaning_pt": "Nome da forma Taebaek",
+      "context_pt": "Nome próprio de Poomsae Dan. O título coreano sustenta o Hangul e o título em inglês documenta a grafia latina usada pela Kukkiwon.",
+      "kind": "pedagogy",
+      "aliases": [],
+      "pronunciation_pt": null,
+      "sources": [
+        {
+          "institution": "Kukkiwon",
+          "title": "Poomsae · Taebaek",
+          "edition": "Portal institucional · coreano",
+          "url": "https://www.kukkiwon.or.kr/base/board/read?boardManagementNo=37&boardNo=990&menuLevel=3&menuNo=62",
+          "locator": "Board 37, artigo 990 · título 태백",
+          "checkedAt": null
+        },
+        {
+          "institution": "Kukkiwon",
+          "title": "Poomsae · Taebaek",
+          "edition": "Portal institucional · inglês",
+          "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1358&menuLevel=3&menuNo=72",
+          "locator": "Board 55, artigo 1358 · título Taebaek",
+          "checkedAt": null
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "translationBy": null,
+        "technicalBy": null,
+        "approvedBy": null,
+        "approvedAt": null,
+        "notes": "Confirmar uso e pronúncia didática antes de publicar."
+      }
+    },
+    {
+      "id": "pyongwon",
+      "romanization": "Pyongwon",
+      "hangul": "평원",
+      "meaning_pt": "Nome da forma Pyongwon",
+      "context_pt": "Nome próprio de Poomsae Dan. O título coreano sustenta o Hangul e o título em inglês documenta a grafia latina usada pela Kukkiwon.",
+      "kind": "pedagogy",
+      "aliases": [],
+      "pronunciation_pt": null,
+      "sources": [
+        {
+          "institution": "Kukkiwon",
+          "title": "Poomsae · Pyongwon",
+          "edition": "Portal institucional · coreano",
+          "url": "https://www.kukkiwon.or.kr/base/board/read?boardManagementNo=37&boardNo=991&menuLevel=3&menuNo=62",
+          "locator": "Board 37, artigo 991 · título 평원",
+          "checkedAt": null
+        },
+        {
+          "institution": "Kukkiwon",
+          "title": "Poomsae · Pyongwon",
+          "edition": "Portal institucional · inglês",
+          "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1359&menuLevel=3&menuNo=72",
+          "locator": "Board 55, artigo 1359 · título Pyongwon",
+          "checkedAt": null
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "translationBy": null,
+        "technicalBy": null,
+        "approvedBy": null,
+        "approvedAt": null,
+        "notes": "Confirmar uso e pronúncia didática antes de publicar."
+      }
+    },
+    {
+      "id": "shipjin",
+      "romanization": "Shipjin",
+      "hangul": "십진",
+      "meaning_pt": "Nome da forma Shipjin",
+      "context_pt": "Nome próprio de Poomsae Dan. O título coreano sustenta o Hangul e o título em inglês documenta a grafia latina usada pela Kukkiwon.",
+      "kind": "pedagogy",
+      "aliases": [],
+      "pronunciation_pt": null,
+      "sources": [
+        {
+          "institution": "Kukkiwon",
+          "title": "Poomsae · Shipjin",
+          "edition": "Portal institucional · coreano",
+          "url": "https://www.kukkiwon.or.kr/base/board/read?boardManagementNo=37&boardNo=992&menuLevel=3&menuNo=62",
+          "locator": "Board 37, artigo 992 · título 십진",
+          "checkedAt": null
+        },
+        {
+          "institution": "Kukkiwon",
+          "title": "Poomsae · Shipjin",
+          "edition": "Portal institucional · inglês",
+          "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1360&menuLevel=3&menuNo=72",
+          "locator": "Board 55, artigo 1360 · título Shipjin",
+          "checkedAt": null
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "translationBy": null,
+        "technicalBy": null,
+        "approvedBy": null,
+        "approvedAt": null,
+        "notes": "Confirmar uso e pronúncia didática antes de publicar."
+      }
+    },
+    {
+      "id": "jitae",
+      "romanization": "Jitae",
+      "hangul": "지태",
+      "meaning_pt": "Nome da forma Jitae",
+      "context_pt": "Nome próprio de Poomsae Dan. O título coreano sustenta o Hangul e o título em inglês documenta a grafia latina usada pela Kukkiwon.",
+      "kind": "pedagogy",
+      "aliases": [],
+      "pronunciation_pt": null,
+      "sources": [
+        {
+          "institution": "Kukkiwon",
+          "title": "Poomsae · Jitae",
+          "edition": "Portal institucional · coreano",
+          "url": "https://www.kukkiwon.or.kr/base/board/read?boardManagementNo=37&boardNo=993&menuLevel=3&menuNo=62",
+          "locator": "Board 37, artigo 993 · título 지태",
+          "checkedAt": null
+        },
+        {
+          "institution": "Kukkiwon",
+          "title": "Poomsae · Jitae",
+          "edition": "Portal institucional · inglês",
+          "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1361&menuLevel=3&menuNo=72",
+          "locator": "Board 55, artigo 1361 · título Jitae",
+          "checkedAt": null
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "translationBy": null,
+        "technicalBy": null,
+        "approvedBy": null,
+        "approvedAt": null,
+        "notes": "Confirmar uso e pronúncia didática antes de publicar."
+      }
+    },
+    {
+      "id": "chonkwon",
+      "romanization": "Chonkwon",
+      "hangul": "천권",
+      "meaning_pt": "Nome da forma Chonkwon",
+      "context_pt": "Nome próprio de Poomsae Dan. O título coreano sustenta o Hangul e o título em inglês documenta a grafia latina usada pela Kukkiwon.",
+      "kind": "pedagogy",
+      "aliases": [],
+      "pronunciation_pt": null,
+      "sources": [
+        {
+          "institution": "Kukkiwon",
+          "title": "Poomsae · Chonkwon",
+          "edition": "Portal institucional · coreano",
+          "url": "https://www.kukkiwon.or.kr/base/board/read?boardManagementNo=37&boardNo=994&menuLevel=3&menuNo=62",
+          "locator": "Board 37, artigo 994 · título 천권",
+          "checkedAt": null
+        },
+        {
+          "institution": "Kukkiwon",
+          "title": "Poomsae · Chonkwon",
+          "edition": "Portal institucional · inglês",
+          "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1362&menuLevel=3&menuNo=72",
+          "locator": "Board 55, artigo 1362 · título Chonkwon",
+          "checkedAt": null
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "translationBy": null,
+        "technicalBy": null,
+        "approvedBy": null,
+        "approvedAt": null,
+        "notes": "Confirmar uso e pronúncia didática antes de publicar."
+      }
+    },
+    {
+      "id": "hansu",
+      "romanization": "Hansu",
+      "hangul": "한수",
+      "meaning_pt": "Nome da forma Hansu",
+      "context_pt": "Nome próprio de Poomsae Dan. O título coreano sustenta o Hangul e o título em inglês documenta a grafia latina usada pela Kukkiwon.",
+      "kind": "pedagogy",
+      "aliases": [],
+      "pronunciation_pt": null,
+      "sources": [
+        {
+          "institution": "Kukkiwon",
+          "title": "Poomsae · Hansu",
+          "edition": "Portal institucional · coreano",
+          "url": "https://www.kukkiwon.or.kr/base/board/read?boardManagementNo=37&boardNo=995&menuLevel=3&menuNo=62",
+          "locator": "Board 37, artigo 995 · título 한수",
+          "checkedAt": null
+        },
+        {
+          "institution": "Kukkiwon",
+          "title": "Poomsae · Hansu",
+          "edition": "Portal institucional · inglês",
+          "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1363&menuLevel=3&menuNo=72",
+          "locator": "Board 55, artigo 1363 · título Hansu",
+          "checkedAt": null
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "translationBy": null,
+        "technicalBy": null,
+        "approvedBy": null,
+        "approvedAt": null,
+        "notes": "Confirmar uso e pronúncia didática antes de publicar."
+      }
+    },
+    {
+      "id": "ilyeo",
+      "romanization": "Ilyeo",
+      "hangul": "일여",
+      "meaning_pt": "Nome da forma Ilyeo",
+      "context_pt": "Nome próprio de Poomsae Dan. O título coreano sustenta o Hangul e o título em inglês documenta a grafia latina usada pela Kukkiwon.",
+      "kind": "pedagogy",
+      "aliases": [],
+      "pronunciation_pt": null,
+      "sources": [
+        {
+          "institution": "Kukkiwon",
+          "title": "Poomsae · Ilyeo",
+          "edition": "Portal institucional · coreano",
+          "url": "https://www.kukkiwon.or.kr/base/board/read?boardManagementNo=37&boardNo=996&menuLevel=3&menuNo=62",
+          "locator": "Board 37, artigo 996 · título 일여",
+          "checkedAt": null
+        },
+        {
+          "institution": "Kukkiwon",
+          "title": "Poomsae · Ilyeo",
+          "edition": "Portal institucional · inglês",
+          "url": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1364&menuLevel=3&menuNo=72",
+          "locator": "Board 55, artigo 1364 · título Ilyeo",
+          "checkedAt": null
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "translationBy": null,
+        "technicalBy": null,
+        "approvedBy": null,
+        "approvedAt": null,
+        "notes": "Confirmar uso e pronúncia didática antes de publicar."
+      }
     }
   ],
   "expressions": [

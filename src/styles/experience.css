@@ -461,7 +461,7 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 .iron-quiz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .iron-quiz-card { padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-soft); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .iron-quiz-card h3 { margin: 0; font-size: 1.02rem; line-height: 1.45; }
-.iron-quiz-options { display: grid; gap: 8px; }
+.iron-quiz-options { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 8px; }
 .iron-option-btn { text-align: left; padding: 11px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: .84rem; line-height: 1.45; cursor: pointer; white-space: normal; }
 .iron-option-btn:hover { border-color: var(--green); }
 .iron-option-btn[aria-pressed="true"].is-correct { background: var(--control-selected-bg); color: var(--control-selected-ink); border-color: var(--control-selected-border); font-weight: 600; }
@@ -494,3 +494,8 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 }
 
 
+
+@media (max-width: 360px) {
+  .atlas-layout > .card:has(.surface-canvas) { padding-inline: 4px; }
+  .atlas-layout .surface-canvas { padding-inline: 6px; }
+}

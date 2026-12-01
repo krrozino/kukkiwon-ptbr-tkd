@@ -295,7 +295,7 @@ const poomsaeItems: LibraryItem[] = allPoomsaeGuides.map((guide) => {
         {
           field: 'hangul',
           reference: {
-            title: 'Índice coreano de Poomsae',
+            title: 'Ficha coreana de Poomsae',
             institution: 'Kukkiwon',
             edition: 'Portal institucional · Board 37',
             url: identity.url,
@@ -368,14 +368,14 @@ const palgwaeItems: LibraryItem[] = palgwaeEntries.map((entry) => ({
         kind: 'historical',
         language: 'pt-BR',
         value: entry.historicalContext,
-        reference: entry.references[0]?.reference ?? null,
+        reference: entry.references.find(row => row.field === 'historical')?.reference ?? null,
       },
     ],
     variants: entry.variants.map((value) => ({ value })),
     related: [
       {
         name: `${entry.relatedTaegeukLabel} (forma vigente correspondente em numeração na série Taegeuk)`,
-        reference: entry.references[1]?.reference ?? null,
+        reference: entry.references.find(row => row.field === 'context')?.reference ?? null,
       },
     ],
     evidence: entry.references.map((row) => ({

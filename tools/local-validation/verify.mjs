@@ -258,7 +258,7 @@ try {
 import base from ${JSON.stringify(join(root,'playwright.integration.config.ts'))};
 export default defineConfig({...base,testDir:${JSON.stringify(join(root,'tests/integration'))},outputDir:${JSON.stringify(join(runtime.runDir,'browser-results'))},
 use:{...base.use,baseURL:'http://127.0.0.1:${appPort}'},webServer:{...base.webServer,
-command:'npm run dev -- --host 127.0.0.1 --port ${appPort}',cwd:${JSON.stringify(root)},url:'http://127.0.0.1:${appPort}',
+command:'npm run dev -- --host 127.0.0.1 --port ${appPort} --ignore-lock',cwd:${JSON.stringify(root)},url:'http://127.0.0.1:${appPort}',
 env:{...base.webServer.env,PUBLIC_CONTENT_REVIEW:'false',PUBLIC_GLOSSARY_REVIEW:'false',PUBLIC_KNOWLEDGE_SCHEMA:'true'}}});\n`);
     await command(
       process.execPath,

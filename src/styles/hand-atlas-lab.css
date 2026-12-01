@@ -1,5 +1,11 @@
 /* Imported only by the development workbench. Manual theme follows the site. */
 .hand-atlas-lab{--hand-border:#c5d6d1;--hand-muted:#435b63;--hand-panel:#f4f8f7;max-width:100%;min-width:0}
+/* Keep the map and legend stable while switching between research records of different lengths. */
+.hand-atlas-lab .surface-canvas .surface-inspector{height:440px}
+.hand-atlas-lab .surface-canvas.placement-side .surface-inspector{height:480px}
+.hand-atlas-lab .surface-canvas .surface-tooltip,
+.hand-atlas-lab .surface-canvas .surface-placeholder{height:100%}
+.hand-atlas-lab .surface-canvas .surface-tooltip{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .hand-atlas-lab .notice{margin-bottom:20px}
 .hand-atlas-lab .hand-documentation{font-size:.94rem;line-height:1.6;overflow-wrap:anywhere;min-width:0}
 .hand-atlas-lab .hand-documentation h3{font-size:1.2rem;line-height:1.4;margin:0 0 10px}

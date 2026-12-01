@@ -27,6 +27,7 @@ test('dados reais da API: atlas, ficha, fonte e família',async({page})=>{
 });
 test('dados reais da API: toque/teclado selecionam detalhe do pé',async({page,isMobile})=>{
   await page.goto('/atlas?region=feet');
+  await page.getByRole('link',{name:'Consultar regiões do catálogo'}).click();
   await expect(page.getByRole('button',{name:'QA região do pé',exact:true})).toBeVisible();
   const zoom=page.getByRole('button',{name:'Ampliar região'});
   if(isMobile)await zoom.tap();else await zoom.click();

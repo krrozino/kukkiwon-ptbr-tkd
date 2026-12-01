@@ -1,3 +1,5 @@
+import sportCards from './iron-sport-cards.json';
+import { palgwaeHistoryReference } from './palgwae-guide';
 import type { LibraryReference } from '../lib/library';
 import type { IronEntry, IronLevel } from './iron-guide';
 import { wtCompetitionRulesUrl } from './kyorugi-guide';
@@ -24,8 +26,27 @@ const spirit = kukkiwonPortal('Spirit of Taekwondo', 94, 95, 'Geukgi, Hongik e v
 
 const olympic = source('Comitê Olímpico Internacional', 'History of Taekwondo at the Olympic Games', 'Ficha histórica, 2017',
   'https://stillmed.olympics.com/media/Document%20Library/OlympicOrg/Factsheets-Reference-Documents/Games/OG/History-of-sports/Reference-document-Taekwondo-History-at-the-OG.pdf',
-  'p. 1 · Introdução e marcos olímpicos');
-const olympicProgram = { ...olympic, locator: 'Quadro de provas do programa olímpico' };
+  'p. 2 · Introduction e Key stages');
+const ipcParis = {
+  institution: 'Comitê Paralímpico Internacional', title: 'Paris 2024: Introduction to Para taekwondo',
+  edition: '17/06/2024', url: 'https://www.paralympic.org/feature/paris-2024-introduction-para-taekwondo',
+  locator: 'Memorable Paralympic moments', checkedOn: '2026-11-29',
+};
+const ipcResults = {
+  institution: 'Comitê Paralímpico Internacional', title: 'Results Archive — Paris 2024: Taekwondo',
+  edition: 'Paris 2024', url: 'https://www.paralympic.org/paris-2024-paralympic-games/results/taekwondo',
+  locator: 'Taekwondo · Participants e Events and Medallists', checkedOn: '2026-11-29',
+};
+const abcd = (title: string, path: string, locator: string): LibraryReference => ({
+  institution: 'Autoridade Brasileira de Controle de Dopagem', title,
+  edition: 'Portal do Governo Federal', url: 'https://www.gov.br/abcd/pt-br/' + path,
+  locator, checkedOn: '2026-11-29',
+});
+const rights = abcd('Direitos e Deveres do Atleta', 'centrais-de-conteudo/atletas/direitos-e-deveres-do-atleta/direitos-e-deveres-do-atleta', 'Quadro de direitos e deveres durante o procedimento');
+const liability = abcd('Responsabilidade Estrita', 'centrais-de-conteudo/atletas/responsabilidade-estrita/responsabilidade-estrita', 'Strict Liability · presença de substância na amostra');
+const therapeutic = abcd('Autorização de Uso Terapêutico', 'centrais-de-conteudo/atletas/aut-1', 'Definição de AUT e condições da autorização');
+const code = abcd('Código Mundial Antidopagem', 'acesso-a-informacao/institucional/coordenacoes/gestao-de-resultados/regras-antidopagem-legislacao-1/codigos/codigo/', 'Finalidade, padrões internacionais e aplicação no Brasil');
+const olympicProgram = { ...olympic, locator: 'p. 3 · Events per Games edition' };
 const statutes = source('World Taekwondo', 'World Taekwondo Statutes', 'Em vigor a partir de 27/01/2023',
   'https://www.worldtaekwondo.org/att_file/documents/World%20Taekwondo%20Statutes%20%28as%20of%20January%2027%2C%202023%29.pdf',
   'Preâmbulo · fundação e reconhecimento institucional');
@@ -100,6 +121,21 @@ function entry(card: ContextEntry): IronEntry {
     levelLabel: labels[card.level],
     references: card.sections.map(({ reference }) => ({ field: 'context', reference })),
   };
+}
+
+const sportSources: Readonly<Record<string, LibraryReference>> = {
+  olympic, olympicProgram, ipcParis, ipcResults, code, rights, liability, therapeutic,
+};
+
+function sportEntry(card: (typeof sportCards)[number]): IronEntry {
+  const level = card.level;
+  if (level !== 'basico' && level !== 'intermediario' && level !== 'avancado') throw new Error('Nível Iron inválido em ' + card.slug);
+  const sections = card.sections.map(({ title, text, source, locator }) => {
+    const reference = sportSources[source];
+    if (!reference) throw new Error('Fonte ausente em ' + card.slug);
+    return { title, text, reference: locator ? { ...reference, locator } : reference };
+  });
+  return entry({ ...card, level, sections });
 }
 
 export const ironContextEntries = [
@@ -675,5 +711,19 @@ export const ironContextEntries = [
     keyTakeaways: ['Declare a unidade de cada contagem.', 'Localize o quadro e a etapa quando houver diferença.'],
     variants: ['Quadro repetido', 'Contagem e numeração', 'Divergência documental'],
     relatedLibrarySlugs: ['iron-convencoes-de-contagem', 'iron-registro-de-revisao', 'taegeuk-7-jang', 'taegeuk-8-jang'],
+  }),
+  ...sportCards.map(sportEntry),
+  entry({
+    slug: 'iron-palgwae-em-documentos', title: 'Palgwae nos documentos históricos',
+    subtitle: 'Como interpretar a cronologia das formas nas escolas coreanas',
+    level: 'avancado', topic: 'História e instituições',
+    summary: 'Uma cronologia de uso associativo e a história de uma escola podem ter datas diferentes. Um estudo de manuais antigos mostra como ler essas duas escalas.',
+    sections: [
+      { title: 'O que mudou nos exames', text: 'Moenig, Cho e Kwak comparam manuais antigos e situam em 1967 a criação dos Palgwae pela associação coreana para graduações de faixas coloridas. A cronologia da figura 3 situa a introdução subsequente dos Taegeuk em 1971.', reference: palgwaeHistoryReference },
+      { title: 'O que a cronologia permite concluir', text: 'A nota da figura registra que várias escolas continuaram usando conjuntos distintos de formas. Ao estudar uma linhagem específica, procure um programa de graduação datado daquela escola. A cronologia geral ajuda a formular a pergunta; a data local depende do documento escolar.', reference: { ...palgwaeHistoryReference, locator: 'p. 169, figura 3, nota abaixo da linha do tempo' } },
+    ],
+    keyTakeaways: ['Identifique a instituição que organizava o exame.', 'Associe cada afirmação sobre a escola ao documento local.'],
+    variants: ['História dos Palgwae', 'Linhagens e currículos'],
+    relatedLibrarySlugs: ['palgwae-contexto-historico', 'iron-historiografia-tradicao-fontes'],
   }),
 ];

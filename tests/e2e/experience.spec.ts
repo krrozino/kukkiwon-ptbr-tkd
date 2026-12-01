@@ -43,9 +43,9 @@ test('busca tem filtros, vazio útil e histórico reproduzível', async ({ page 
 
 test('Iron filtra níveis teóricos e valida revisão rápida com fonte', async ({ page }) => {
   await page.goto('/biblioteca/iron');
-  await expect(page.locator('.library-results a')).toHaveCount(49);
+  await expect(page.locator('.library-results a')).toHaveCount(61);
   await page.getByRole('button', { name: 'Básico (Iniciante)' }).click();
-  await expect(page.locator('.library-results a')).toHaveCount(16);
+  await expect(page.locator('.library-results a')).toHaveCount(20);
   const quiz = page.getByRole('region', { name: 'Revisão rápida de compreensão teórica' });
   await quiz.getByLabel('Assunto das questões').selectOption('História e instituições');
   await quiz.getByRole('button', { name: /Comitê Olímpico Internacional diretamente/ }).click();
@@ -60,9 +60,26 @@ test('Iron filtra níveis teóricos e valida revisão rápida com fonte', async 
   await expect(quiz.getByRole('link', { name: /^Kukkiwon ·/ })).toHaveAttribute('href', /^https:/);
   await page.reload();
   await expect(quiz.getByRole('button', { name: 'Kukkiwon', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await quiz.getByRole('button', { name: 'Reiniciar revisão' }).click();
+  await quiz.getByRole('button', { name: 'Reiniciar este nível' }).click();
   await expect(quiz.getByRole('button', { name: 'Kukkiwon', exact: true })).toHaveAttribute('aria-pressed', 'false');
   await expect(quiz.getByRole('button', { name: 'Revisar erros' })).toBeDisabled();
+});
+
+test('reiniciar um assunto preserva respostas de outros assuntos após recarga', async ({ page }) => {
+  await page.goto('/biblioteca/iron');
+  const quiz = page.getByRole('region', { name: 'Revisão rápida de compreensão teórica' });
+  const card = quiz.locator('.iron-quiz-card').first();
+  const firstTopic = (await card.locator('.eyebrow').textContent())!.split(' · ').at(-1)!;
+  await card.getByRole('button').first().click();
+  const filter = quiz.getByLabel('Assunto das questões');
+  const secondTopic = (await filter.locator('option').allTextContents()).slice(1).find(name => name !== firstTopic)!;
+  await filter.selectOption(secondTopic);
+  await card.getByRole('button').first().click();
+  await quiz.getByRole('button', { name: 'Reiniciar este assunto' }).click();
+  await expect(card.getByRole('button').first()).toHaveAttribute('aria-pressed', 'false');
+  await page.reload();
+  await filter.selectOption(firstTopic);
+  await expect(card.getByRole('button').first()).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('professor vincula a biblioteca ao currículo local e o aluno reabre a ficha', async ({ page }) => {

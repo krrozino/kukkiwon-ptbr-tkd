@@ -72,7 +72,7 @@ test("atlas v2: recorte Sonnal, cascata e ficha na mesma tela", async ({
   await expect(cutout.locator("text,circle")).toHaveCount(0);
   if (!isMobile) {
     await cutout.hover();
-    await expect(page.getByRole("tooltip")).toContainText("Sonnal");
+    await expect(page.getByRole("region", {name: "Detalhes da região selecionada"}).locator(".surface-tooltip")).toContainText("Sonnal");
   }
   if (isMobile) await cutout.tap();
   else await cutout.click();
